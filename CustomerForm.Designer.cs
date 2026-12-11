@@ -30,13 +30,15 @@
         {
             label1 = new Label();
             label2 = new Label();
-            cmbService = new ComboBox();
             txtCarNo = new TextBox();
             btnBook = new Button();
             btnLogout = new Button();
             label3 = new Label();
             dgvData = new DataGridView();
             label4 = new Label();
+            chkEmergency = new CheckBox();
+            lblTotal = new Label();
+            clbServices = new CheckedListBox();
             ((System.ComponentModel.ISupportInitialize)dgvData).BeginInit();
             SuspendLayout();
             // 
@@ -44,7 +46,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(79, 80);
+            label1.Location = new Point(21, 64);
             label1.Name = "label1";
             label1.Size = new Size(144, 28);
             label1.TabIndex = 0;
@@ -54,30 +56,23 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(79, 142);
+            label2.Location = new Point(416, 64);
             label2.Name = "label2";
             label2.Size = new Size(126, 28);
             label2.TabIndex = 1;
             label2.Text = "Car Number";
-            // 
-            // cmbService
-            // 
-            cmbService.FormattingEnabled = true;
-            cmbService.Location = new Point(234, 84);
-            cmbService.Name = "cmbService";
-            cmbService.Size = new Size(151, 28);
-            cmbService.TabIndex = 2;
+            label2.Click += label2_Click;
             // 
             // txtCarNo
             // 
-            txtCarNo.Location = new Point(234, 146);
+            txtCarNo.Location = new Point(565, 68);
             txtCarNo.Name = "txtCarNo";
-            txtCarNo.Size = new Size(151, 27);
+            txtCarNo.Size = new Size(223, 27);
             txtCarNo.TabIndex = 3;
             // 
             // btnBook
             // 
-            btnBook.Location = new Point(246, 211);
+            btnBook.Location = new Point(171, 206);
             btnBook.Name = "btnBook";
             btnBook.Size = new Size(112, 29);
             btnBook.TabIndex = 4;
@@ -86,7 +81,7 @@
             // 
             // btnLogout
             // 
-            btnLogout.Location = new Point(463, 211);
+            btnLogout.Location = new Point(289, 207);
             btnLogout.Name = "btnLogout";
             btnLogout.Size = new Size(112, 29);
             btnLogout.TabIndex = 5;
@@ -122,23 +117,55 @@
             label4.TabIndex = 8;
             label4.Text = "Customer Form";
             // 
+            // chkEmergency
+            // 
+            chkEmergency.AutoSize = true;
+            chkEmergency.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            chkEmergency.Location = new Point(416, 107);
+            chkEmergency.Name = "chkEmergency";
+            chkEmergency.Size = new Size(138, 32);
+            chkEmergency.TabIndex = 9;
+            chkEmergency.Text = "Emergency";
+            chkEmergency.UseVisualStyleBackColor = true;
+            // 
+            // lblTotal
+            // 
+            lblTotal.AutoSize = true;
+            lblTotal.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotal.Location = new Point(493, 203);
+            lblTotal.Name = "lblTotal";
+            lblTotal.Size = new Size(111, 28);
+            lblTotal.TabIndex = 10;
+            lblTotal.Text = "Total: 0 Tk";
+            // 
+            // clbServices
+            // 
+            clbServices.FormattingEnabled = true;
+            clbServices.Location = new Point(171, 64);
+            clbServices.Name = "clbServices";
+            clbServices.Size = new Size(228, 136);
+            clbServices.TabIndex = 11;
+            // 
             // CustomerForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(128, 128, 255);
             ClientSize = new Size(800, 450);
+            Controls.Add(clbServices);
+            Controls.Add(lblTotal);
+            Controls.Add(chkEmergency);
             Controls.Add(label4);
             Controls.Add(dgvData);
             Controls.Add(label3);
             Controls.Add(btnLogout);
             Controls.Add(btnBook);
             Controls.Add(txtCarNo);
-            Controls.Add(cmbService);
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "CustomerForm";
             Text = "CustomerForm";
+            Load += CustomerForm_Load_1;
             ((System.ComponentModel.ISupportInitialize)dgvData).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -148,12 +175,14 @@
 
         private Label label1;
         private Label label2;
-        private ComboBox cmbService;
         private TextBox txtCarNo;
         private Button btnBook;
         private Button btnLogout;
         private Label label3;
         private DataGridView dgvData;
         private Label label4;
+        private CheckBox chkEmergency;
+        private Label lblTotal;
+        private CheckedListBox clbServices;
     }
 }

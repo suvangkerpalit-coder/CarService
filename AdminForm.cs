@@ -9,7 +9,7 @@ namespace CarService
         {
             InitializeComponent();
 
-            // Status list
+            // Status এর তালিকা
             cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbStatus.Items.Clear();
             cmbStatus.Items.Add("Pending");
@@ -17,14 +17,14 @@ namespace CarService
             cmbStatus.Items.Add("Completed");
             cmbStatus.SelectedIndex = 0;
 
-            // table
+            // table এর সেটিং
             dgvData.ReadOnly = true;
             dgvData.AllowUserToAddRows = false;
             dgvData.MultiSelect = false;
             dgvData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvData.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
-            // add event 
+            // event গুলো জুড়ে দেওয়া
             this.Load -= AdminForm_Load;
             this.Load += AdminForm_Load;
             btnUpdate.Click -= btnUpdate_Click;
@@ -35,18 +35,21 @@ namespace CarService
             btnLogout.Click += btnLogout_Click;
         }
 
-        //customer booking table
+        // সব customer এর booking (একটা booking এর সব service এক লাইনে)
         void LoadBookings()
         {
             dgvData.DataSource = DB.GetData(
-                "SELECT b.BookingId, u.Name AS Customer, s.ServiceName, s.Price, b.CarNo, b.BookingDate, b.Status " +
-                "FROM Bookings b " +
-                "JOIN Users u ON b.CustomerId = u.UserId " +
-                "JOIN Services s ON b.ServiceId = s.ServiceId " +
-                "ORDER BY b.BookingId DESC");
+                "SELECT b.BookingId, u.Name AS Customer, " +
+                "(SELECT STRING_AGG(s.ServiceName, ', ') FROM BookingItems i " +
+                " JOIN Services s ON i.ServiceId = s.ServiceId WHERE i.BookingId = b.BookingId) AS Services, " +
+                "CASE WHEN b.IsEmergency = 1 THEN 'EMERGENCY' ELSE 'Normal' END AS Priority, " +
+                "(SELECT ISNULL(SUM(i.Price), 0) FROM BookingItems i WHERE i.BookingId = b.BookingId) + b.ExtraCharge AS Total, " +
+                "b.CarNo, b.BookingDate, b.Status " +
+                "FROM Bookings b JOIN Users u ON b.CustomerId = u.UserId " +
+                "ORDER BY b.IsEmergency DESC, b.BookingId DESC");
         }
 
-        // Form open
+        // Form খোলার সময়
         private void AdminForm_Load(object sender, EventArgs e)
         {
             LoadBookings();
@@ -98,6 +101,7 @@ namespace CarService
             this.Close();
         }
 
+        // Design থেকে ভুলে জুড়ে যাওয়া label এর click (কিছু করে না)
         private void label2_Click(object sender, EventArgs e)
         {
         }
