@@ -1,5 +1,6 @@
 ﻿using System.Data;
 using System.Data.SqlClient;
+using System.Drawing.Text;
 
 namespace CarService
 {
@@ -9,20 +10,23 @@ namespace CarService
         const decimal EmergencyCharge = 500; // Emergency হলে বাড়তি টাকা
         decimal servicesTotal = 0;           // টিক দেওয়া service গুলোর যোগফল
 
+        Rectangle card;          // মাঝের কাচের কার্ড
+        Label lblCapServices;    // ঘরের উপরের নাম গুলো
+        Label lblCapCar;
+        Label lblBookings;
+
         public CustomerForm(int id)
         {
             InitializeComponent();
             userId = id;
-
-            clbServices.CheckOnClick = true;   // একবার click করলেই টিক পড়বে
-            chkEmergency.Text = "Emergency (+" + EmergencyCharge + " Tk)";
-            lblTotal.Text = "Total: 0 Tk";
-            dgvData.ReadOnly = true;
-            dgvData.AllowUserToAddRows = false;
-            dgvData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvData.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            SetupOnce();
+            DoLayout();
 
             // event গুলো জুড়ে দেওয়া
+            this.Paint -= CustomerForm_Paint;
+            this.Paint += CustomerForm_Paint;
+            this.Resize -= CustomerForm_Resize;
+            this.Resize += CustomerForm_Resize;
             this.Load -= CustomerForm_Load;
             this.Load += CustomerForm_Load;
             btnBook.Click -= btnBook_Click;
@@ -33,6 +37,134 @@ namespace CarService
             chkEmergency.CheckedChanged += chkEmergency_CheckedChanged;
             clbServices.ItemCheck -= clbServices_ItemCheck;
             clbServices.ItemCheck += clbServices_ItemCheck;
+        }
+
+        // যেসব সেটিং একবারই দিতে হয়
+        void SetupOnce()
+        {
+            this.AutoScaleMode = AutoScaleMode.None;
+            this.Text = "Customer Dashboard";
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.FormBorderStyle = FormBorderStyle.Sizable;   // টেনে বড়-ছোট করা যাবে
+            this.MaximizeBox = true;                           // Maximize বাটন চালু
+            this.MinimumSize = new Size(900, 640);
+            this.ClientSize = new Size(1000, 640);
+            this.DoubleBuffered = true;
+
+            // পুরনো Label গুলো লুকাও (lblTotal ছাড়া)
+            foreach (Control c in this.Controls)
+            {
+                if (c is Label && c != lblTotal)
+                {
+                    c.Visible = false;
+                }
+            }
+
+            lblCapServices = Theme.MakeLabel("Select Services (tick one or many)", 12, true, 0, 0);
+            lblCapCar = Theme.MakeLabel("Car Number", 12, true, 0, 0);
+            lblBookings = Theme.MakeLabel("My Bookings", 14, true, 0, 0);
+            this.Controls.Add(lblCapServices);
+            this.Controls.Add(lblCapCar);
+            this.Controls.Add(lblBookings);
+
+            // service এর তালিকা
+            clbServices.BorderStyle = BorderStyle.None;
+            clbServices.BackColor = Theme.Dark;
+            clbServices.ForeColor = Color.White;
+            clbServices.Font = new Font("Segoe UI", 10.5f);
+            clbServices.CheckOnClick = true;
+
+            txtCarNo.PlaceholderText = "e.g. DHAKA-1234";
+
+            chkEmergency.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+            chkEmergency.ForeColor = Color.White;
+            chkEmergency.BackColor = Color.Transparent;
+            chkEmergency.AutoSize = true;
+            chkEmergency.Text = "Emergency (+" + EmergencyCharge + " Tk)";
+
+            lblTotal.Font = new Font("Segoe UI", 16, FontStyle.Bold);
+            lblTotal.ForeColor = Color.White;
+            lblTotal.BackColor = Color.Transparent;
+            lblTotal.AutoSize = true;
+            lblTotal.Text = "Total: 0 Tk";
+
+            Theme.StyleGrid(dgvData);
+        }
+
+        // window এর মাপ অনুযায়ী সবকিছু বসানো (বড়-ছোট করলে আবার চলে)
+        void DoLayout()
+        {
+            int w = ClientSize.Width;
+            int h = ClientSize.Height;
+
+            // ছোট (minimize) অবস্থায় কিছু করার দরকার নেই
+            if (w < 200 || h < 200)
+            {
+                return;
+            }
+
+            card = new Rectangle(20, 15, w - 40, h - 30);
+            int left = card.Left + 40;
+            int inner = card.Width - 80;
+
+            // দুই কলাম: বাঁয়ে service তালিকা, ডানে গাড়ি আর বাটন
+            int gap = 50;
+            int leftW = (inner - gap) / 2;
+            int rightX = left + leftW + gap;
+            int rightW = inner - leftW - gap;
+
+            // বাঁ কলাম
+            lblCapServices.Location = new Point(left, card.Top + 80);
+            int listH = Math.Max(160, card.Height / 4);
+            clbServices.SetBounds(left, card.Top + 112, leftW, listH);
+
+            // ডান কলাম
+            lblCapCar.Location = new Point(rightX, card.Top + 80);
+            Theme.StyleBox(txtCarNo, rightX, card.Top + 112, rightW, h);
+            chkEmergency.Location = new Point(rightX, card.Top + 162);
+            lblTotal.Location = new Point(rightX, card.Top + 200);
+
+            int bw = (rightW - 20) / 2;
+            int by = card.Top + 248;
+            Theme.StyleWhiteButton(btnBook, "Book Service", rightX, by, bw, 42);
+            Theme.StyleOutlineButton(btnLogout, "Logout", rightX + bw + 20, by, bw, 42, h);
+
+            // নিচে পুরো জায়গা জুড়ে booking এর table
+            int blockBottom = Math.Max(card.Top + 112 + listH, by + 42);
+            lblBookings.Location = new Point(left, blockBottom + 15);
+            int gridTop = blockBottom + 50;
+            dgvData.SetBounds(left, gridTop, inner, card.Bottom - 30 - gridTop);
+        }
+
+        private void CustomerForm_Resize(object sender, EventArgs e)
+        {
+            DoLayout();
+            this.Invalidate();
+        }
+
+        // পেছনের gradient, কার্ড, দাগ আর উপরের নাম আঁকা
+        private void CustomerForm_Paint(object sender, PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+
+            Theme.DrawBackground(g, ClientRectangle, card);
+            Theme.Underline(g, txtCarNo);
+
+            // উপরের নাম: বড়, মোটা, নিচে গাঢ় ছায়া
+            g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
+            using (Font f = new Font("Segoe UI", 24, FontStyle.Bold))
+            using (StringFormat sf = new StringFormat())
+            using (SolidBrush shadow = new SolidBrush(Color.FromArgb(150, 25, 10, 70)))
+            {
+                sf.Alignment = StringAlignment.Center;
+                sf.LineAlignment = StringAlignment.Center;
+
+                RectangleF r = new RectangleF(card.Left, card.Top + 12, card.Width, 56);
+                RectangleF rs = new RectangleF(r.X + 2, r.Y + 2, r.Width, r.Height);
+
+                g.DrawString("Customer Dashboard", f, shadow, rs, sf);
+                g.DrawString("Customer Dashboard", f, Brushes.White, r, sf);
+            }
         }
 
         // মোট টাকা দেখানো
@@ -181,12 +313,11 @@ namespace CarService
             this.Close();
         }
 
-        // Design থেকে ভুলে জুড়ে যাওয়া Load event (কিছু করে না)
+        // Design থেকে ভুলে জুড়ে যাওয়া event (কিছু করে না)
         private void CustomerForm_Load_1(object sender, EventArgs e)
         {
         }
 
-        // Design থেকে ভুলে জুড়ে যাওয়া label এর click (কিছু করে না)
         private void label2_Click(object sender, EventArgs e)
         {
         }
@@ -199,7 +330,6 @@ namespace CarService
         public decimal Price;
         public string Text = "";
 
-        // list এ কী লেখা দেখাবে সেটা এখানে বলা
         public override string ToString()
         {
             return Text;

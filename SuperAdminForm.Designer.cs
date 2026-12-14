@@ -100,7 +100,7 @@
             dgvData.Location = new Point(0, 253);
             dgvData.Name = "dgvData";
             dgvData.RowHeadersWidth = 51;
-            dgvData.Size = new Size(799, 138);
+            dgvData.Size = new Size(799, 201);
             dgvData.TabIndex = 5;
             // 
             // txtName
