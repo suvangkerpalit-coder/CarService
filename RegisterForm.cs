@@ -10,7 +10,7 @@ namespace CarService
         Label lblCapName;         // ঘরের উপরের নাম গুলো
         Label lblCapUser;
         Label lblCapPass;
-        Label lblCapRole;
+        Label lblNote;            // ছোট নোট
         Button btnBack = new Button();   // Back to Login বাটন (code দিয়ে বানানো)
 
         public RegisterForm()
@@ -38,14 +38,14 @@ namespace CarService
             this.StartPosition = FormStartPosition.CenterScreen;
             this.FormBorderStyle = FormBorderStyle.Sizable;
             this.MaximizeBox = true;
-            this.MinimumSize = new Size(540, 660);
-            this.ClientSize = new Size(560, 640);
+            this.MinimumSize = new Size(540, 600);
+            this.ClientSize = new Size(560, 600);
             this.DoubleBuffered = true;
 
-            // পুরনো Label গুলো লুকাও
+            // পুরনো Label আর Role এর ComboBox লুকাও
             foreach (Control c in this.Controls)
             {
-                if (c is Label)
+                if (c is Label || c is ComboBox)
                 {
                     c.Visible = false;
                 }
@@ -55,26 +55,19 @@ namespace CarService
             lblCapName = Theme.MakeLabel("Full Name", 12, true, 0, 0);
             lblCapUser = Theme.MakeLabel("Username", 12, true, 0, 0);
             lblCapPass = Theme.MakeLabel("Password", 12, true, 0, 0);
-            lblCapRole = Theme.MakeLabel("Register As", 12, true, 0, 0);
             this.Controls.Add(lblCapName);
             this.Controls.Add(lblCapUser);
             this.Controls.Add(lblCapPass);
-            this.Controls.Add(lblCapRole);
+
+            // নোট: এখানে শুধু Customer account হয়
+            lblNote = Theme.MakeLabel("Only customer accounts can be created here.", 9, false, 0, 0);
+            lblNote.AutoSize = false;
+            lblNote.TextAlign = ContentAlignment.MiddleCenter;
+            this.Controls.Add(lblNote);
+
             this.Controls.Add(btnBack);
 
             txtPass.UseSystemPasswordChar = true;
-
-            // Role বাছাইয়ের তালিকা
-            cmbRole.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbRole.Items.Clear();
-            cmbRole.Items.Add("Customer");
-            cmbRole.Items.Add("Admin");
-            cmbRole.SelectedIndex = 0;
-
-            cmbRole.FlatStyle = FlatStyle.Flat;
-            cmbRole.BackColor = Theme.Dark;
-            cmbRole.ForeColor = Color.White;
-            cmbRole.Font = new Font("Segoe UI", 11);
         }
 
         // window এর মাপ অনুযায়ী সবকিছু মাঝখানে বসানো
@@ -89,30 +82,28 @@ namespace CarService
             }
 
             // কার্ড সবসময় window এর ঠিক মাঝে
-            card = new Rectangle((w - 460) / 2, (h - 560) / 2, 460, 560);
+            card = new Rectangle((w - 460) / 2, (h - 500) / 2, 460, 500);
             int x = card.Left + 50;
             int boxW = card.Width - 100;
             int top = card.Top;
 
+            lblNote.SetBounds(card.Left, top + 78, card.Width, 24);
+
             // নাম
-            lblCapName.Location = new Point(x, top + 100);
-            Theme.StyleBox(txtName, x, top + 128, boxW, h);
+            lblCapName.Location = new Point(x, top + 120);
+            Theme.StyleBox(txtName, x, top + 148, boxW, h);
 
             // Username
-            lblCapUser.Location = new Point(x, top + 180);
-            Theme.StyleBox(txtUser, x, top + 208, boxW, h);
+            lblCapUser.Location = new Point(x, top + 200);
+            Theme.StyleBox(txtUser, x, top + 228, boxW, h);
 
             // Password
-            lblCapPass.Location = new Point(x, top + 260);
-            Theme.StyleBox(txtPass, x, top + 288, boxW, h);
-
-            // Register As
-            lblCapRole.Location = new Point(x, top + 340);
-            cmbRole.SetBounds(x, top + 368, boxW, 30);
+            lblCapPass.Location = new Point(x, top + 280);
+            Theme.StyleBox(txtPass, x, top + 308, boxW, h);
 
             // বাটন দুটো
-            Theme.StyleWhiteButton(btnSave, "Register", x, top + 430, boxW, 44);
-            Theme.StyleOutlineButton(btnBack, "Back to Login", x, top + 490, boxW, 40, h);
+            Theme.StyleWhiteButton(btnSave, "Register", x, top + 380, boxW, 44);
+            Theme.StyleOutlineButton(btnBack, "Back to Login", x, top + 438, boxW, 40, h);
         }
 
         private void RegisterForm_Resize(object sender, EventArgs e)
@@ -148,7 +139,7 @@ namespace CarService
             }
         }
 
-        // Register button
+        // Register button: সবসময় Customer হিসেবে সেভ হয়
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (txtName.Text == "" || txtUser.Text == "" || txtPass.Text == "")
@@ -170,13 +161,12 @@ namespace CarService
                 }
 
                 DB.Run(
-                    "INSERT INTO Users(Name, Username, Password, Role) VALUES(@n, @u, @p, @r)",
+                    "INSERT INTO Users(Name, Username, Password, Role) VALUES(@n, @u, @p, 'Customer')",
                     new SqlParameter("@n", txtName.Text),
                     new SqlParameter("@u", txtUser.Text),
-                    new SqlParameter("@p", txtPass.Text),
-                    new SqlParameter("@r", cmbRole.Text));
+                    new SqlParameter("@p", txtPass.Text));
 
-                MessageBox.Show("Registration successful as " + cmbRole.Text + ". Now you can login.");
+                MessageBox.Show("Registration successful. Now you can login.");
                 this.Close();
             }
             catch (Exception ex)
