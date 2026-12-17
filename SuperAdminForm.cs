@@ -6,11 +6,12 @@ namespace CarService
 {
     public partial class SuperAdminForm : Form
     {
-        Rectangle card;         // মাঝের কাচের কার্ড
-        Label lblUsers;         // "All Users" লেখা
-        Label lblCapName;       // ঘরের উপরের নাম তিনটা
-        Label lblCapUser;
-        Label lblCapPass;
+        Rectangle card;                                  // মাঝের কাচের কার্ড
+        Label lblReq;                                    // "Company Requests" লেখা
+        Label lblUsers;                                  // "All Users" লেখা
+        DataGridView dgvRequests = new DataGridView();   // অনুরোধের table (code দিয়ে বানানো)
+        Button btnAccept = new Button();                 // Accept বাটন (code দিয়ে বানানো)
+        Button btnReject = new Button();                 // Reject বাটন (code দিয়ে বানানো)
 
         public SuperAdminForm()
         {
@@ -25,12 +26,18 @@ namespace CarService
             this.Resize += SuperAdminForm_Resize;
             this.Load -= SuperAdminForm_Load;
             this.Load += SuperAdminForm_Load;
-            btnAdd.Click -= btnAdd_Click;
-            btnAdd.Click += btnAdd_Click;
+            btnAccept.Click -= btnAccept_Click;
+            btnAccept.Click += btnAccept_Click;
+            btnReject.Click -= btnReject_Click;
+            btnReject.Click += btnReject_Click;
             btnDelete.Click -= btnDelete_Click;
             btnDelete.Click += btnDelete_Click;
             btnLogout.Click -= btnLogout_Click;
             btnLogout.Click += btnLogout_Click;
+            dgvRequests.CellFormatting -= Grid_CellFormatting;
+            dgvRequests.CellFormatting += Grid_CellFormatting;
+            dgvData.CellFormatting -= Grid_CellFormatting;
+            dgvData.CellFormatting += Grid_CellFormatting;
         }
 
         // যেসব সেটিং একবারই দিতে হয়
@@ -41,8 +48,8 @@ namespace CarService
             this.StartPosition = FormStartPosition.CenterScreen;
             this.FormBorderStyle = FormBorderStyle.Sizable;
             this.MaximizeBox = true;
-            this.MinimumSize = new Size(900, 560);
-            this.ClientSize = new Size(1000, 640);
+            this.MinimumSize = new Size(900, 640);
+            this.ClientSize = new Size(1000, 680);
             this.DoubleBuffered = true;
 
             // পুরনো Label গুলো লুকাও
@@ -54,19 +61,22 @@ namespace CarService
                 }
             }
 
-            // ঘরের উপরের মোটা সাদা নাম
-            lblCapName = Theme.MakeLabel("Full Name", 12, true, 0, 0);
-            lblCapUser = Theme.MakeLabel("Username", 12, true, 0, 0);
-            lblCapPass = Theme.MakeLabel("Password", 12, true, 0, 0);
-            this.Controls.Add(lblCapName);
-            this.Controls.Add(lblCapUser);
-            this.Controls.Add(lblCapPass);
+            // আগের "Add Admin" এর ঘর আর বাটন আর লাগছে না
+            txtName.Visible = false;
+            txtUser.Visible = false;
+            txtPass.Visible = false;
+            btnAdd.Visible = false;
 
-            lblUsers = Theme.MakeLabel("All Users", 14, true, 0, 0);
+            lblReq = Theme.MakeLabel("Company Requests (Pending or Rejected)", 14, true, 0, 0);
+            lblUsers = Theme.MakeLabel("All Users and Companies", 14, true, 0, 0);
+            this.Controls.Add(lblReq);
             this.Controls.Add(lblUsers);
 
-            txtPass.UseSystemPasswordChar = true;
+            this.Controls.Add(dgvRequests);
+            this.Controls.Add(btnAccept);
+            this.Controls.Add(btnReject);
 
+            Theme.StyleGrid(dgvRequests);
             Theme.StyleGrid(dgvData);
         }
 
@@ -85,33 +95,22 @@ namespace CarService
             int left = card.Left + 40;
             int inner = card.Width - 80;
 
-            // তিনটা ঘর পাশাপাশি, সমান মাপে
-            int gap = 40;
-            int boxW = (inner - 2 * gap) / 3;
-            int x1 = left;
-            int x2 = left + boxW + gap;
-            int x3 = left + 2 * (boxW + gap);
+            // উপরে: অনুরোধের table আর Accept / Reject
+            lblReq.Location = new Point(left, card.Top + 80);
+            dgvRequests.SetBounds(left, card.Top + 114, inner, 140);
 
-            // উপরে নাম, তার নিচে ঘর
-            int capY = card.Top + 85;
-            lblCapName.Location = new Point(x1, capY);
-            lblCapUser.Location = new Point(x2, capY);
-            lblCapPass.Location = new Point(x3, capY);
+            int by = card.Top + 268;
+            Theme.StyleWhiteButton(btnAccept, "Accept", left, by, 170, 42);
+            Theme.StyleOutlineButton(btnReject, "Reject", left + 190, by, 170, 42, h);
 
-            int y = card.Top + 115;
-            Theme.StyleBox(txtName, x1, y, boxW, h);
-            Theme.StyleBox(txtUser, x2, y, boxW, h);
-            Theme.StyleBox(txtPass, x3, y, boxW, h);
+            // নিচে: সব user এর table, ডানে Delete আর Logout
+            int ry = card.Top + 336;
+            lblUsers.Location = new Point(left, ry + 8);
+            Theme.StyleOutlineButton(btnDelete, "Delete Company", left + inner - 360, ry, 170, 42, h);
+            Theme.StyleOutlineButton(btnLogout, "Logout", left + inner - 170, ry, 170, 42, h);
 
-            // তিনটা বাটন
-            int by = card.Top + 172;
-            Theme.StyleWhiteButton(btnAdd, "Add Admin", left, by, 200, 42);
-            Theme.StyleOutlineButton(btnDelete, "Delete Admin", left + 220, by, 200, 42, h);
-            Theme.StyleOutlineButton(btnLogout, "Logout", left + 440, by, 200, 42, h);
-
-            // নিচে পুরো জায়গা জুড়ে table
-            lblUsers.Location = new Point(left, card.Top + 232);
-            dgvData.SetBounds(left, card.Top + 268, inner, card.Height - 298);
+            int gridTop = ry + 58;
+            dgvData.SetBounds(left, gridTop, inner, card.Bottom - 30 - gridTop);
         }
 
         private void SuperAdminForm_Resize(object sender, EventArgs e)
@@ -120,17 +119,13 @@ namespace CarService
             this.Invalidate();
         }
 
-        // পেছনের gradient, কার্ড, দাগ আর উপরের নাম আঁকা
+        // পেছনের gradient, কার্ড আর উপরের নাম আঁকা
         private void SuperAdminForm_Paint(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
 
             Theme.DrawBackground(g, ClientRectangle, card);
-            Theme.Underline(g, txtName);
-            Theme.Underline(g, txtUser);
-            Theme.Underline(g, txtPass);
 
-            // উপরের নাম: বড়, মোটা, নিচে গাঢ় ছায়া
             g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
             using (Font f = new Font("Segoe UI", 24, FontStyle.Bold))
             using (StringFormat sf = new StringFormat())
@@ -147,67 +142,106 @@ namespace CarService
             }
         }
 
-        // সব user এর তালিকা (password দেখানো হয় না)
-        void LoadUsers()
+        // Status ঘরের রং: Pending কমলা, Approved সবুজ, Rejected লাল
+        private void Grid_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
+            DataGridView g = (DataGridView)sender;
+
+            if (e.RowIndex < 0 || !g.Columns.Contains("Status"))
+            {
+                return;
+            }
+            if (g.Columns[e.ColumnIndex].Name != "Status")
+            {
+                return;
+            }
+
+            string v = Convert.ToString(e.Value);
+            if (v == "Pending")
+            {
+                e.CellStyle.ForeColor = Color.FromArgb(190, 100, 0);
+            }
+            else if (v == "Approved")
+            {
+                e.CellStyle.ForeColor = Color.FromArgb(20, 130, 50);
+            }
+            else if (v == "Rejected")
+            {
+                e.CellStyle.ForeColor = Color.FromArgb(180, 30, 30);
+            }
+        }
+
+        // দুটো table-ই নতুন করে ভরা
+        void LoadAll()
+        {
+            dgvRequests.DataSource = DB.GetData(
+                "SELECT UserId, Name, Username, CompanyName, Status FROM Users " +
+                "WHERE Role='Admin' AND Status <> 'Approved' ORDER BY UserId");
+
             dgvData.DataSource = DB.GetData(
-                "SELECT UserId, Name, Username, Role FROM Users ORDER BY Role, UserId");
+                "SELECT UserId, Name, Username, Role, CompanyName, Status FROM Users ORDER BY Role, UserId");
         }
 
         private void SuperAdminForm_Load(object sender, EventArgs e)
         {
-            LoadUsers();
+            LoadAll();
         }
 
-        // Add Admin button
-        private void btnAdd_Click(object sender, EventArgs e)
+        // Accept button
+        private void btnAccept_Click(object sender, EventArgs e)
         {
-            if (txtName.Text == "" || txtUser.Text == "" || txtPass.Text == "")
+            if (dgvRequests.CurrentRow == null)
             {
-                MessageBox.Show("Fill all fields");
+                MessageBox.Show("Select a company request first");
                 return;
             }
 
-            DataTable dt = DB.GetData(
-                "SELECT UserId FROM Users WHERE Username=@u",
-                new SqlParameter("@u", txtUser.Text));
-
-            if (dt.Rows.Count > 0)
-            {
-                MessageBox.Show("Username already exists");
-                return;
-            }
+            int id = (int)dgvRequests.CurrentRow.Cells["UserId"].Value;
 
             DB.Run(
-                "INSERT INTO Users(Name, Username, Password, Role) VALUES(@n, @u, @p, 'Admin')",
-                new SqlParameter("@n", txtName.Text),
-                new SqlParameter("@u", txtUser.Text),
-                new SqlParameter("@p", txtPass.Text));
+                "UPDATE Users SET Status='Approved' WHERE UserId=@id AND Role='Admin'",
+                new SqlParameter("@id", id));
 
-            MessageBox.Show("Admin added");
-            txtName.Clear();
-            txtUser.Clear();
-            txtPass.Clear();
-            LoadUsers();
+            MessageBox.Show("Company approved. It can log in now.");
+            LoadAll();
         }
 
-        // Delete Admin button
+        // Reject button
+        private void btnReject_Click(object sender, EventArgs e)
+        {
+            if (dgvRequests.CurrentRow == null)
+            {
+                MessageBox.Show("Select a company request first");
+                return;
+            }
+
+            int id = (int)dgvRequests.CurrentRow.Cells["UserId"].Value;
+
+            DB.Run(
+                "UPDATE Users SET Status='Rejected' WHERE UserId=@id AND Role='Admin'",
+                new SqlParameter("@id", id));
+
+            MessageBox.Show("Company request rejected.");
+            LoadAll();
+        }
+
+        // Delete Company button
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (dgvData.CurrentRow == null)
             {
-                MessageBox.Show("Select a user first");
+                MessageBox.Show("Select a company first");
                 return;
             }
 
             string role = dgvData.CurrentRow.Cells["Role"].Value.ToString();
             if (role != "Admin")
             {
-                MessageBox.Show("Only an Admin can be deleted here");
+                MessageBox.Show("Only a company (Admin) can be deleted here");
                 return;
             }
 
-            DialogResult answer = MessageBox.Show("Delete this admin?", "Confirm", MessageBoxButtons.YesNo);
+            DialogResult answer = MessageBox.Show("Delete this company?", "Confirm", MessageBoxButtons.YesNo);
             if (answer != DialogResult.Yes)
             {
                 return;
@@ -215,12 +249,28 @@ namespace CarService
 
             int userId = (int)dgvData.CurrentRow.Cells["UserId"].Value;
 
-            DB.Run(
-                "DELETE FROM Users WHERE UserId=@id AND Role='Admin'",
-                new SqlParameter("@id", userId));
+            try
+            {
+                DB.Run(
+                    "DELETE FROM Users WHERE UserId=@id AND Role='Admin'",
+                    new SqlParameter("@id", userId));
 
-            MessageBox.Show("Admin deleted");
-            LoadUsers();
+                MessageBox.Show("Company deleted");
+            }
+            catch (SqlException ex)
+            {
+                // 547 মানে এই company র service বা booking আছে
+                if (ex.Number == 547)
+                {
+                    MessageBox.Show("This company has services or bookings, so it cannot be deleted. Use Reject to block it instead.");
+                }
+                else
+                {
+                    MessageBox.Show("Error: " + ex.Message);
+                }
+            }
+
+            LoadAll();
         }
 
         // Logout button
@@ -229,7 +279,11 @@ namespace CarService
             this.Close();
         }
 
-        // Design থেকে ভুলে জুড়ে যাওয়া event (কিছু করে না)
+        // Design থেকে জুড়ে থাকা পুরনো event গুলো (কিছু করে না)
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+        }
+
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
         }

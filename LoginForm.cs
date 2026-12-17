@@ -311,7 +311,7 @@ namespace CarService
             try
             {
                 dt = DB.GetData(
-                    "SELECT UserId, Role FROM Users WHERE Username=@u AND Password=@p",
+                    "SELECT UserId, Role, Status FROM Users WHERE Username=@u AND Password=@p",
                     new SqlParameter("@u", txtUser.Text),
                     new SqlParameter("@p", txtPass.Text));
             }
@@ -324,6 +324,19 @@ namespace CarService
             if (dt.Rows.Count == 0)
             {
                 MessageBox.Show("Wrong username or password");
+                return;
+            }
+
+            // company এর অনুরোধ এখনো অনুমোদন না হলে ঢুকতে দেবে না
+            string status = dt.Rows[0]["Status"].ToString();
+            if (status == "Pending")
+            {
+                MessageBox.Show("Your company request is waiting for the Super Admin's approval.");
+                return;
+            }
+            if (status == "Rejected")
+            {
+                MessageBox.Show("Your company request was rejected.");
                 return;
             }
 
@@ -346,7 +359,8 @@ namespace CarService
             }
             else if (role == "Admin")
             {
-                OpenForm(new AdminForm());
+                // company র id পাঠানো হচ্ছে, যাতে সে শুধু নিজের জিনিস দেখে
+                OpenForm(new AdminForm(id));
             }
             else if (role == "SuperAdmin")
             {
