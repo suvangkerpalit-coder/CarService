@@ -18,6 +18,7 @@ namespace CarService
         DataGridView dgvServices = new DataGridView();      // service এর table (code দিয়ে বানানো)
         Button btnUpdatePrice = new Button();               // Set Price বাটন (code দিয়ে বানানো)
         Button btnDeleteService = new Button();             // Delete বাটন (code দিয়ে বানানো)
+        Button btnReport = new Button();                    // Report and Chart বাটন (code দিয়ে বানানো)
 
         public AdminForm(int id)
         {
@@ -41,6 +42,8 @@ namespace CarService
             btnUpdatePrice.Click += btnUpdatePrice_Click;
             btnDeleteService.Click -= btnDeleteService_Click;
             btnDeleteService.Click += btnDeleteService_Click;
+            btnReport.Click -= btnReport_Click;
+            btnReport.Click += btnReport_Click;
             btnLogout.Click -= btnLogout_Click;
             btnLogout.Click += btnLogout_Click;
             dgvData.CellFormatting -= dgvData_CellFormatting;
@@ -84,6 +87,7 @@ namespace CarService
             this.Controls.Add(dgvServices);
             this.Controls.Add(btnUpdatePrice);
             this.Controls.Add(btnDeleteService);
+            this.Controls.Add(btnReport);
 
             // Status এর তালিকা
             cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -121,8 +125,9 @@ namespace CarService
             int rx = left + leftW + gap;               // ডান পাশ: service
             int rightW = inner - gap - leftW;
 
-            // Logout উপরের ডানে
+            // উপরের ডানে: Report and Chart আর Logout
             Theme.StyleOutlineButton(btnLogout, "Logout", card.Right - 40 - 130, card.Top + 20, 130, 40, h);
+            Theme.StyleWhiteButton(btnReport, "Report and Chart", card.Right - 40 - 130 - 10 - 190, card.Top + 20, 190, 40);
 
             // ----- বাঁ পাশ: booking -----
             lblBookings.Location = new Point(left, card.Top + 80);
@@ -175,10 +180,10 @@ namespace CarService
             using (StringFormat sf = new StringFormat())
             using (SolidBrush shadow = new SolidBrush(Color.FromArgb(150, 25, 10, 70)))
             {
-                sf.Alignment = StringAlignment.Center;
+                sf.Alignment = StringAlignment.Near;
                 sf.LineAlignment = StringAlignment.Center;
 
-                RectangleF r = new RectangleF(card.Left + 160, card.Top + 12, card.Width - 320, 56);
+                RectangleF r = new RectangleF(card.Left + 40, card.Top + 12, card.Width - 40 - 360, 56);
                 RectangleF rs = new RectangleF(r.X + 2, r.Y + 2, r.Width, r.Height);
 
                 g.DrawString(title, f, shadow, rs, sf);
@@ -263,6 +268,13 @@ namespace CarService
             LoadBookings();
             LoadServices();
             this.Invalidate();
+        }
+
+        // Report and Chart button: সব হিসাব আর chart এর পেজ খোলে
+        private void btnReport_Click(object sender, EventArgs e)
+        {
+            ReportForm f = new ReportForm(companyId);
+            f.ShowDialog();
         }
 
         // Update Status button
