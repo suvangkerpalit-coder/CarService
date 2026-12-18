@@ -12,6 +12,7 @@ namespace CarService
         DataGridView dgvRequests = new DataGridView();   // অনুরোধের table (code দিয়ে বানানো)
         Button btnAccept = new Button();                 // Accept বাটন (code দিয়ে বানানো)
         Button btnReject = new Button();                 // Reject বাটন (code দিয়ে বানানো)
+        Button btnOverview = new Button();               // Overview and Charts বাটন (code দিয়ে বানানো)
 
         public SuperAdminForm()
         {
@@ -30,6 +31,8 @@ namespace CarService
             btnAccept.Click += btnAccept_Click;
             btnReject.Click -= btnReject_Click;
             btnReject.Click += btnReject_Click;
+            btnOverview.Click -= btnOverview_Click;
+            btnOverview.Click += btnOverview_Click;
             btnDelete.Click -= btnDelete_Click;
             btnDelete.Click += btnDelete_Click;
             btnLogout.Click -= btnLogout_Click;
@@ -75,6 +78,7 @@ namespace CarService
             this.Controls.Add(dgvRequests);
             this.Controls.Add(btnAccept);
             this.Controls.Add(btnReject);
+            this.Controls.Add(btnOverview);
 
             Theme.StyleGrid(dgvRequests);
             Theme.StyleGrid(dgvData);
@@ -94,6 +98,9 @@ namespace CarService
             card = new Rectangle(20, 15, w - 40, h - 30);
             int left = card.Left + 40;
             int inner = card.Width - 80;
+
+            // উপরের ডানে: Overview and Charts
+            Theme.StyleWhiteButton(btnOverview, "Overview and Charts", card.Right - 40 - 220, card.Top + 20, 220, 40);
 
             // উপরে: অনুরোধের table আর Accept / Reject
             lblReq.Location = new Point(left, card.Top + 80);
@@ -131,10 +138,10 @@ namespace CarService
             using (StringFormat sf = new StringFormat())
             using (SolidBrush shadow = new SolidBrush(Color.FromArgb(150, 25, 10, 70)))
             {
-                sf.Alignment = StringAlignment.Center;
+                sf.Alignment = StringAlignment.Near;
                 sf.LineAlignment = StringAlignment.Center;
 
-                RectangleF r = new RectangleF(card.Left, card.Top + 12, card.Width, 56);
+                RectangleF r = new RectangleF(card.Left + 40, card.Top + 12, card.Width - 40 - 280, 56);
                 RectangleF rs = new RectangleF(r.X + 2, r.Y + 2, r.Width, r.Height);
 
                 g.DrawString("SuperAdmin Dashboard", f, shadow, rs, sf);
@@ -184,6 +191,14 @@ namespace CarService
 
         private void SuperAdminForm_Load(object sender, EventArgs e)
         {
+            LoadAll();
+        }
+
+        // Overview and Charts button: পুরো system এর সব হিসাব আর chart
+        private void btnOverview_Click(object sender, EventArgs e)
+        {
+            OverviewForm f = new OverviewForm();
+            f.ShowDialog();
             LoadAll();
         }
 
