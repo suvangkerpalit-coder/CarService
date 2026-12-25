@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing.Drawing2D;
@@ -7,14 +8,10 @@ namespace CarService
 {
     public partial class LoginForm : Form
     {
-        // code দিয়ে বানানো নতুন control
-        Label lblTitle = new Label();
-        Label lblNoAccount = new Label();
-        Label lnkForgot = new Label();
-        CheckBox chkRemember = new CheckBox();
-
-        Rectangle card;   // মাঝের কাচের কার্ড
-        string rememberFile = Path.Combine(Application.StartupPath, "remember.txt");
+        Rectangle card = new Rectangle(280, 25, 340, 490);   // মাঝের কাচের কার্ড
+        string rememberFile = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "CarService_remember.txt");
 
         // পেছনের gradient এর উপরের আর নিচের রং
         Color bgTop = Color.FromArgb(52, 32, 120);
@@ -26,26 +23,21 @@ namespace CarService
             ApplyStyle();
 
             // আগে Remember Me দেওয়া থাকলে username ফিরিয়ে আনো
-            if (File.Exists(rememberFile))
+            if (LicenseManager.UsageMode != LicenseUsageMode.Designtime && File.Exists(rememberFile))
             {
                 txtUser.Text = File.ReadAllText(rememberFile);
                 chkRemember.Checked = true;
             }
 
-            // event গুলো জুড়ে দেওয়া
-            this.Paint -= LoginForm_Paint;
-            this.Paint += LoginForm_Paint;
-            btnShow.Click -= btnShow_Click;
-            btnShow.Click += btnShow_Click;
-            btnLogin.Click -= btnLogin_Click;
-            btnLogin.Click += btnLogin_Click;
-            btnRegister.Click -= btnRegister_Click;
-            btnRegister.Click += btnRegister_Click;
+            // Design-এর কম্পোনেন্টগুলোর event Designer.cs-এ জুড়ে আছে।
+            // এখানে শুধু code দিয়ে বানানো control গুলোর event জুড়ে দেওয়া হলো।
             lnkForgot.Click -= lnkForgot_Click;
             lnkForgot.Click += lnkForgot_Click;
+            lblNoAccount.Click -= lblNoAccount_Click;
+            lblNoAccount.Click += lblNoAccount_Click;
+            chkRemember.CheckedChanged -= chkRemember_CheckedChanged;
+            chkRemember.CheckedChanged += chkRemember_CheckedChanged;
         }
-
-        // ---------- রং হিসাব ----------
 
         Color Mix(Color a, Color b, float t)
         {
@@ -55,19 +47,8 @@ namespace CarService
             return Color.FromArgb(r, g, bl);
         }
 
-        // পেছনের gradient এ y উচ্চতার রং
-        Color BgAt(int y)
-        {
-            return Mix(bgTop, bgBottom, (float)y / ClientSize.Height);
-        }
-
-        // কার্ডের ভেতরে y উচ্চতার রং (পেছনের রঙে 22% সাদা মেশানো)
-        Color CardAt(int y)
-        {
-            return Mix(BgAt(y), Color.White, 0.22f);
-        }
-
-        // ---------- সাজানো ----------
+        Color BgAt(int y) => Mix(bgTop, bgBottom, (float)y / ClientSize.Height);
+        Color CardAt(int y) => Mix(BgAt(y), Color.White, 0.22f);
 
         void StyleBox(TextBox t, int x, int y, int w, Font f)
         {
@@ -115,21 +96,11 @@ namespace CarService
             this.ClientSize = new Size(900, 540);
             this.DoubleBuffered = true;
 
-            // পুরনো Label গুলো লুকিয়ে ফেলো
-            foreach (Control c in this.Controls)
-            {
-                if (c is Label)
-                {
-                    c.Visible = false;
-                }
-            }
-
             card = new Rectangle(280, 25, 340, 490);
             int left = card.Left + 30;
             int width = card.Width - 60;
             Font font = new Font("Segoe UI", 12);
 
-            // "Login" লেখা
             lblTitle.Text = "Login";
             lblTitle.Font = new Font("Segoe UI", 26, FontStyle.Bold);
             lblTitle.ForeColor = Color.White;
@@ -137,9 +108,7 @@ namespace CarService
             lblTitle.AutoSize = false;
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
             lblTitle.SetBounds(card.Left, card.Top + 25, card.Width, 60);
-            this.Controls.Add(lblTitle);
 
-            // Username আর Password ঘর
             StyleBox(txtUser, left, card.Top + 125, width, font);
             txtUser.PlaceholderText = "Username";
 
@@ -149,14 +118,12 @@ namespace CarService
 
             StyleLink(btnShow, "Show", left + width - 64, card.Top + 207, 64, 28);
 
-            // Remember Me আর Forget Password
             chkRemember.Text = "Remember Me";
             chkRemember.ForeColor = Color.White;
             chkRemember.BackColor = Color.Transparent;
             chkRemember.Font = new Font("Segoe UI", 9);
             chkRemember.AutoSize = true;
             chkRemember.Location = new Point(left, card.Top + 272);
-            this.Controls.Add(chkRemember);
 
             lnkForgot.Text = "Forget Password";
             lnkForgot.Font = new Font("Segoe UI", 9, FontStyle.Bold);
@@ -165,9 +132,7 @@ namespace CarService
             lnkForgot.Cursor = Cursors.Hand;
             lnkForgot.AutoSize = true;
             lnkForgot.Location = new Point(left + width - lnkForgot.PreferredWidth, card.Top + 274);
-            this.Controls.Add(lnkForgot);
 
-            // সাদা গোল Log in বাটন
             btnLogin.FlatStyle = FlatStyle.Flat;
             btnLogin.FlatAppearance.BorderSize = 0;
             btnLogin.FlatAppearance.MouseOverBackColor = Color.FromArgb(240, 230, 250);
@@ -179,7 +144,6 @@ namespace CarService
             btnLogin.SetBounds(left, card.Top + 325, width, 42);
             btnLogin.Region = new Region(RoundRect(new Rectangle(0, 0, btnLogin.Width, btnLogin.Height), 21));
 
-            // "Don't have an account  Register"
             lblNoAccount.Text = "Don't have an account";
             lblNoAccount.Font = new Font("Segoe UI", 9);
             lblNoAccount.ForeColor = Color.White;
@@ -188,12 +152,9 @@ namespace CarService
             int groupWidth = lblNoAccount.PreferredWidth + 80;
             int startX = card.Left + (card.Width - groupWidth) / 2;
             lblNoAccount.Location = new Point(startX, card.Top + 396);
-            this.Controls.Add(lblNoAccount);
 
             StyleLink(btnRegister, "Register", startX + lblNoAccount.PreferredWidth, card.Top + 391, 80, 28);
         }
-
-        // ---------- পেছনের ছবি আঁকা ----------
 
         void DrawTree(Graphics g, int cx, int baseY, int h)
         {
@@ -216,13 +177,11 @@ namespace CarService
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
 
-            // 1. পেছনের gradient
             using (LinearGradientBrush bg = new LinearGradientBrush(ClientRectangle, bgTop, bgBottom, 90f))
             {
                 g.FillRectangle(bg, ClientRectangle);
             }
 
-            // 2. পাহাড় (বাঁ আর ডান পাশে)
             using (SolidBrush mountain = new SolidBrush(Color.FromArgb(95, 55, 140)))
             {
                 g.FillPolygon(mountain, new Point[] {
@@ -233,19 +192,16 @@ namespace CarService
                     new Point(820, 310), new Point(900, 240), new Point(900, 460) });
             }
 
-            // 3. বরফের মাটি
             using (SolidBrush snow = new SolidBrush(Color.FromArgb(170, 140, 205)))
             {
                 g.FillRectangle(snow, 0, ClientSize.Height - 80, ClientSize.Width, 80);
             }
 
-            // 4. গাছ
             DrawTree(g, 60, 480, 200);
             DrawTree(g, 150, 490, 220);
             DrawTree(g, 760, 490, 240);
             DrawTree(g, 840, 480, 170);
 
-            // 5. কাচের কার্ড
             using (GraphicsPath path = RoundRect(card, 25))
             using (SolidBrush glass = new SolidBrush(Color.FromArgb(56, 255, 255, 255)))
             using (Pen border = new Pen(Color.FromArgb(150, 255, 255, 255), 2))
@@ -254,7 +210,6 @@ namespace CarService
                 g.DrawPath(border, path);
             }
 
-            // 6. ঘরের নিচের সাদা দাগ
             using (Pen line = new Pen(Color.White, 2))
             {
                 g.DrawLine(line, card.Left + 30, txtUser.Bottom + 5, card.Right - 30, txtUser.Bottom + 5);
@@ -262,16 +217,25 @@ namespace CarService
             }
         }
 
-        // ---------- কাজ ----------
+        private void txtUser_Click(object? sender, EventArgs e) => txtUser.SelectAll();
+        private void txtPass_Click(object? sender, EventArgs e) => txtPass.SelectAll();
+        private void lblNoAccount_Click(object? sender, EventArgs e) => btnRegister.PerformClick();
 
-        private void LoginForm_Load(object sender, EventArgs e)
+        private void chkRemember_CheckedChanged(object? sender, EventArgs e)
         {
+            if (chkRemember.Checked && txtUser.Text != "")
+            {
+                File.WriteAllText(rememberFile, txtUser.Text);
+            }
+            else if (!chkRemember.Checked && File.Exists(rememberFile))
+            {
+                File.Delete(rememberFile);
+            }
         }
 
-        // Show / Hide button
         private void btnShow_Click(object sender, EventArgs e)
         {
-            if (txtPass.UseSystemPasswordChar == true)
+            if (txtPass.UseSystemPasswordChar)
             {
                 txtPass.UseSystemPasswordChar = false;
                 btnShow.Text = "Hide";
@@ -283,13 +247,11 @@ namespace CarService
             }
         }
 
-        // Forget Password লেখায় click
         private void lnkForgot_Click(object sender, EventArgs e)
         {
             MessageBox.Show("Please contact the Admin to reset your password.");
         }
 
-        // যেকোনো dashboard খোলার কাজ এক জায়গায়
         void OpenForm(Form f)
         {
             this.Hide();
@@ -298,7 +260,6 @@ namespace CarService
             this.Show();
         }
 
-        // Log in button
         private void btnLogin_Click(object sender, EventArgs e)
         {
             if (txtUser.Text == "" || txtPass.Text == "")
@@ -327,7 +288,6 @@ namespace CarService
                 return;
             }
 
-            // company এর অনুরোধ এখনো অনুমোদন না হলে ঢুকতে দেবে না
             string status = dt.Rows[0]["Status"].ToString();
             if (status == "Pending")
             {
@@ -340,7 +300,6 @@ namespace CarService
                 return;
             }
 
-            // Remember Me: টিক থাকলে username মনে রাখো
             if (chkRemember.Checked)
             {
                 File.WriteAllText(rememberFile, txtUser.Text);
@@ -359,7 +318,6 @@ namespace CarService
             }
             else if (role == "Admin")
             {
-                // company র id পাঠানো হচ্ছে, যাতে সে শুধু নিজের জিনিস দেখে
                 OpenForm(new AdminForm(id));
             }
             else if (role == "SuperAdmin")
@@ -368,7 +326,6 @@ namespace CarService
             }
         }
 
-        // Register button
         private void btnRegister_Click(object sender, EventArgs e)
         {
             RegisterForm f = new RegisterForm();

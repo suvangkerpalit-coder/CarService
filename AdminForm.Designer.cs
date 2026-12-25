@@ -28,168 +28,353 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
-            cmbStatus = new ComboBox();
-            label2 = new Label();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            lblBookings = new Label();
             dgvData = new DataGridView();
+            lblCapStatus = new Label();
+            cmbStatus = new ComboBox();
             btnUpdate = new Button();
-            label3 = new Label();
-            txtPrice = new TextBox();
+            lblServices = new Label();
+            lblCapService = new Label();
+            lblCapPrice = new Label();
             txtService = new TextBox();
-            label4 = new Label();
+            txtPrice = new TextBox();
             btnAddService = new Button();
+            btnUpdatePrice = new Button();
+            btnDeleteService = new Button();
+            dgvServices = new DataGridView();
+            btnReport = new Button();
             btnLogout = new Button();
-            label5 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvData).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvServices).BeginInit();
             SuspendLayout();
             // 
-            // label1
+            // lblBookings
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(-2, 311);
-            label1.Name = "label1";
-            label1.Size = new Size(131, 28);
-            label1.TabIndex = 0;
-            label1.Text = "All Bookings";
-            // 
-            // cmbStatus
-            // 
-            cmbStatus.FormattingEnabled = true;
-            cmbStatus.Location = new Point(186, 83);
-            cmbStatus.Name = "cmbStatus";
-            cmbStatus.Size = new Size(151, 28);
-            cmbStatus.TabIndex = 1;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(12, 79);
-            label2.Name = "label2";
-            label2.Size = new Size(147, 28);
-            label2.TabIndex = 2;
-            label2.Text = "Change Status";
-            label2.Click += label2_Click;
+            lblBookings.AutoSize = true;
+            lblBookings.BackColor = Color.Transparent;
+            lblBookings.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblBookings.ForeColor = Color.White;
+            lblBookings.Location = new Point(60, 95);
+            lblBookings.Name = "lblBookings";
+            lblBookings.Size = new Size(388, 32);
+            lblBookings.TabIndex = 0;
+            lblBookings.Text = "My Bookings (Emergency in red)";
             // 
             // dgvData
             // 
+            dgvData.AllowUserToAddRows = false;
+            dgvData.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvData.BackgroundColor = Color.FromArgb(70, 45, 130);
+            dgvData.BorderStyle = BorderStyle.None;
+            dgvData.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvData.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(110, 70, 170);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(110, 70, 170);
+            dgvData.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvData.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvData.Location = new Point(-2, 341);
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(235, 225, 250);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(40, 20, 80);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(150, 105, 190);
+            dataGridViewCellStyle2.SelectionForeColor = Color.White;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dgvData.DefaultCellStyle = dataGridViewCellStyle2;
+            dgvData.EnableHeadersVisualStyles = false;
+            dgvData.GridColor = Color.FromArgb(200, 180, 230);
+            dgvData.Location = new Point(60, 127);
+            dgvData.MultiSelect = false;
             dgvData.Name = "dgvData";
+            dgvData.ReadOnly = true;
+            dgvData.RowHeadersVisible = false;
             dgvData.RowHeadersWidth = 51;
-            dgvData.Size = new Size(803, 110);
-            dgvData.TabIndex = 3;
+            dgvData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvData.Size = new Size(551, 432);
+            dgvData.TabIndex = 1;
+            dgvData.CellFormatting += dgvData_CellFormatting;
+            // 
+            // lblCapStatus
+            // 
+            lblCapStatus.AutoSize = true;
+            lblCapStatus.BackColor = Color.Transparent;
+            lblCapStatus.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblCapStatus.ForeColor = Color.White;
+            lblCapStatus.Location = new Point(60, 623);
+            lblCapStatus.Name = "lblCapStatus";
+            lblCapStatus.Size = new Size(71, 28);
+            lblCapStatus.TabIndex = 2;
+            lblCapStatus.Text = "Status";
+            // 
+            // cmbStatus
+            // 
+            cmbStatus.BackColor = Color.FromArgb(70, 45, 130);
+            cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbStatus.FlatStyle = FlatStyle.Flat;
+            cmbStatus.Font = new Font("Segoe UI", 11F);
+            cmbStatus.ForeColor = Color.White;
+            cmbStatus.FormattingEnabled = true;
+            cmbStatus.Items.AddRange(new object[] { "Pending", "In Progress", "Completed" });
+            cmbStatus.Location = new Point(135, 619);
+            cmbStatus.Name = "cmbStatus";
+            cmbStatus.Size = new Size(160, 33);
+            cmbStatus.TabIndex = 3;
+            cmbStatus.SelectedIndexChanged += cmbStatus_SelectedIndexChanged;
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(120, 279);
+            btnUpdate.BackColor = Color.White;
+            btnUpdate.Cursor = Cursors.Hand;
+            btnUpdate.FlatAppearance.BorderSize = 0;
+            btnUpdate.FlatAppearance.MouseOverBackColor = Color.FromArgb(240, 230, 250);
+            btnUpdate.FlatStyle = FlatStyle.Flat;
+            btnUpdate.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnUpdate.ForeColor = Color.Black;
+            btnUpdate.Location = new Point(310, 613);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(94, 29);
+            btnUpdate.Size = new Size(190, 42);
             btnUpdate.TabIndex = 4;
             btnUpdate.Text = "Update Status";
-            btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.UseVisualStyleBackColor = false;
+            btnUpdate.Click += btnUpdate_Click;
             // 
-            // label3
+            // lblServices
             // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(12, 215);
-            label3.Name = "label3";
-            label3.Size = new Size(59, 28);
-            label3.TabIndex = 5;
-            label3.Text = "Price";
+            lblServices.AutoSize = true;
+            lblServices.BackColor = Color.Transparent;
+            lblServices.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblServices.ForeColor = Color.White;
+            lblServices.Location = new Point(641, 95);
+            lblServices.Name = "lblServices";
+            lblServices.Size = new Size(275, 32);
+            lblServices.TabIndex = 5;
+            lblServices.Text = "My Services and Prices";
             // 
-            // txtPrice
+            // lblCapService
             // 
-            txtPrice.Location = new Point(186, 208);
-            txtPrice.Name = "txtPrice";
-            txtPrice.Size = new Size(151, 27);
-            txtPrice.TabIndex = 6;
+            lblCapService.AutoSize = true;
+            lblCapService.BackColor = Color.Transparent;
+            lblCapService.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblCapService.ForeColor = Color.White;
+            lblCapService.Location = new Point(641, 127);
+            lblCapService.Name = "lblCapService";
+            lblCapService.Size = new Size(133, 25);
+            lblCapService.TabIndex = 6;
+            lblCapService.Text = "Service Name";
+            // 
+            // lblCapPrice
+            // 
+            lblCapPrice.AutoSize = true;
+            lblCapPrice.BackColor = Color.Transparent;
+            lblCapPrice.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblCapPrice.ForeColor = Color.White;
+            lblCapPrice.Location = new Point(930, 127);
+            lblCapPrice.Name = "lblCapPrice";
+            lblCapPrice.Size = new Size(97, 25);
+            lblCapPrice.TabIndex = 7;
+            lblCapPrice.Text = "Price (Tk)";
             // 
             // txtService
             // 
-            txtService.Location = new Point(186, 140);
+            txtService.BackColor = Color.FromArgb(114, 94, 162);
+            txtService.BorderStyle = BorderStyle.None;
+            txtService.Font = new Font("Segoe UI", 12F);
+            txtService.ForeColor = Color.White;
+            txtService.Location = new Point(641, 155);
             txtService.Name = "txtService";
-            txtService.Size = new Size(151, 27);
-            txtService.TabIndex = 7;
+            txtService.Size = new Size(269, 27);
+            txtService.TabIndex = 8;
+            txtService.Click += txtService_Click;
             // 
-            // label4
+            // txtPrice
             // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(12, 143);
-            label4.Name = "label4";
-            label4.Size = new Size(143, 28);
-            label4.TabIndex = 8;
-            label4.Text = "Service Name";
+            txtPrice.BackColor = Color.FromArgb(114, 94, 162);
+            txtPrice.BorderStyle = BorderStyle.None;
+            txtPrice.Font = new Font("Segoe UI", 12F);
+            txtPrice.ForeColor = Color.White;
+            txtPrice.Location = new Point(930, 155);
+            txtPrice.Name = "txtPrice";
+            txtPrice.Size = new Size(110, 27);
+            txtPrice.TabIndex = 9;
+            txtPrice.Click += txtPrice_Click;
             // 
             // btnAddService
             // 
-            btnAddService.Location = new Point(324, 279);
+            btnAddService.BackColor = Color.White;
+            btnAddService.Cursor = Cursors.Hand;
+            btnAddService.FlatAppearance.BorderSize = 0;
+            btnAddService.FlatAppearance.MouseOverBackColor = Color.FromArgb(240, 230, 250);
+            btnAddService.FlatStyle = FlatStyle.Flat;
+            btnAddService.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnAddService.ForeColor = Color.Black;
+            btnAddService.Location = new Point(641, 207);
             btnAddService.Name = "btnAddService";
-            btnAddService.Size = new Size(94, 29);
-            btnAddService.TabIndex = 9;
-            btnAddService.Text = "Add Service";
-            btnAddService.UseVisualStyleBackColor = true;
+            btnAddService.Size = new Size(126, 40);
+            btnAddService.TabIndex = 10;
+            btnAddService.Text = "Add";
+            btnAddService.UseVisualStyleBackColor = false;
+            btnAddService.Click += btnAddService_Click;
+            // 
+            // btnUpdatePrice
+            // 
+            btnUpdatePrice.BackColor = Color.FromArgb(120, 99, 166);
+            btnUpdatePrice.Cursor = Cursors.Hand;
+            btnUpdatePrice.FlatAppearance.BorderColor = Color.White;
+            btnUpdatePrice.FlatAppearance.BorderSize = 2;
+            btnUpdatePrice.FlatAppearance.MouseOverBackColor = Color.FromArgb(153, 138, 188);
+            btnUpdatePrice.FlatStyle = FlatStyle.Flat;
+            btnUpdatePrice.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnUpdatePrice.ForeColor = Color.White;
+            btnUpdatePrice.Location = new Point(777, 207);
+            btnUpdatePrice.Name = "btnUpdatePrice";
+            btnUpdatePrice.Size = new Size(126, 40);
+            btnUpdatePrice.TabIndex = 11;
+            btnUpdatePrice.Text = "Set Price";
+            btnUpdatePrice.UseVisualStyleBackColor = false;
+            // 
+            // btnDeleteService
+            // 
+            btnDeleteService.BackColor = Color.FromArgb(120, 99, 166);
+            btnDeleteService.Cursor = Cursors.Hand;
+            btnDeleteService.FlatAppearance.BorderColor = Color.White;
+            btnDeleteService.FlatAppearance.BorderSize = 2;
+            btnDeleteService.FlatAppearance.MouseOverBackColor = Color.FromArgb(153, 138, 188);
+            btnDeleteService.FlatStyle = FlatStyle.Flat;
+            btnDeleteService.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnDeleteService.ForeColor = Color.White;
+            btnDeleteService.Location = new Point(913, 207);
+            btnDeleteService.Name = "btnDeleteService";
+            btnDeleteService.Size = new Size(126, 40);
+            btnDeleteService.TabIndex = 12;
+            btnDeleteService.Text = "Delete";
+            btnDeleteService.UseVisualStyleBackColor = false;
+            // 
+            // dgvServices
+            // 
+            dgvServices.AllowUserToAddRows = false;
+            dgvServices.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvServices.BackgroundColor = Color.FromArgb(70, 45, 130);
+            dgvServices.BorderStyle = BorderStyle.None;
+            dgvServices.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvServices.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle3.BackColor = Color.FromArgb(110, 70, 170);
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle3.ForeColor = Color.White;
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(110, 70, 170);
+            dgvServices.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dgvServices.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = Color.FromArgb(235, 225, 250);
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = Color.FromArgb(40, 20, 80);
+            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(150, 105, 190);
+            dataGridViewCellStyle4.SelectionForeColor = Color.White;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            dgvServices.DefaultCellStyle = dataGridViewCellStyle4;
+            dgvServices.EnableHeadersVisualStyles = false;
+            dgvServices.GridColor = Color.FromArgb(200, 180, 230);
+            dgvServices.Location = new Point(641, 261);
+            dgvServices.MultiSelect = false;
+            dgvServices.Name = "dgvServices";
+            dgvServices.ReadOnly = true;
+            dgvServices.RowHeadersVisible = false;
+            dgvServices.RowHeadersWidth = 51;
+            dgvServices.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvServices.Size = new Size(399, 394);
+            dgvServices.TabIndex = 13;
+            // 
+            // btnReport
+            // 
+            btnReport.BackColor = Color.White;
+            btnReport.Cursor = Cursors.Hand;
+            btnReport.FlatAppearance.BorderSize = 0;
+            btnReport.FlatAppearance.MouseOverBackColor = Color.FromArgb(240, 230, 250);
+            btnReport.FlatStyle = FlatStyle.Flat;
+            btnReport.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnReport.ForeColor = Color.Black;
+            btnReport.Location = new Point(710, 35);
+            btnReport.Name = "btnReport";
+            btnReport.Size = new Size(190, 40);
+            btnReport.TabIndex = 14;
+            btnReport.Text = "Report and Chart";
+            btnReport.UseVisualStyleBackColor = false;
+            btnReport.Click += btnReport_Click_1;
             // 
             // btnLogout
             // 
-            btnLogout.Location = new Point(549, 279);
+            btnLogout.BackColor = Color.FromArgb(102, 84, 153);
+            btnLogout.Cursor = Cursors.Hand;
+            btnLogout.FlatAppearance.BorderColor = Color.White;
+            btnLogout.FlatAppearance.BorderSize = 2;
+            btnLogout.FlatAppearance.MouseOverBackColor = Color.FromArgb(140, 126, 178);
+            btnLogout.FlatStyle = FlatStyle.Flat;
+            btnLogout.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnLogout.ForeColor = Color.White;
+            btnLogout.Location = new Point(910, 35);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(94, 29);
-            btnLogout.TabIndex = 10;
-            btnLogout.Text = "Logout ";
-            btnLogout.UseVisualStyleBackColor = true;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(283, 9);
-            label5.Name = "label5";
-            label5.Size = new Size(257, 54);
-            label5.TabIndex = 11;
-            label5.Text = "Admin From";
+            btnLogout.Size = new Size(130, 40);
+            btnLogout.TabIndex = 15;
+            btnLogout.Text = "Logout";
+            btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click;
             // 
             // AdminForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(128, 128, 255);
-            ClientSize = new Size(800, 450);
-            Controls.Add(label5);
+            AutoScaleMode = AutoScaleMode.None;
+            BackColor = Color.FromArgb(52, 32, 120);
+            ClientSize = new Size(1100, 700);
             Controls.Add(btnLogout);
+            Controls.Add(btnReport);
+            Controls.Add(dgvServices);
+            Controls.Add(btnDeleteService);
+            Controls.Add(btnUpdatePrice);
             Controls.Add(btnAddService);
-            Controls.Add(label4);
-            Controls.Add(txtService);
             Controls.Add(txtPrice);
-            Controls.Add(label3);
+            Controls.Add(txtService);
+            Controls.Add(lblCapPrice);
+            Controls.Add(lblCapService);
+            Controls.Add(lblServices);
             Controls.Add(btnUpdate);
-            Controls.Add(dgvData);
-            Controls.Add(label2);
             Controls.Add(cmbStatus);
-            Controls.Add(label1);
+            Controls.Add(lblCapStatus);
+            Controls.Add(dgvData);
+            Controls.Add(lblBookings);
+            DoubleBuffered = true;
+            MinimumSize = new Size(1000, 680);
             Name = "AdminForm";
-            Text = "AdminForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Admin Panel";
+            Load += AdminForm_Load;
+            Paint += AdminForm_Paint;
+            Resize += AdminForm_Resize;
             ((System.ComponentModel.ISupportInitialize)dgvData).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvServices).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label label1;
-        private ComboBox cmbStatus;
-        private Label label2;
+        private Label lblBookings;
         private DataGridView dgvData;
+        private Label lblCapStatus;
+        private ComboBox cmbStatus;
         private Button btnUpdate;
-        private Label label3;
-        private TextBox txtPrice;
+        private Label lblServices;
+        private Label lblCapService;
+        private Label lblCapPrice;
         private TextBox txtService;
-        private Label label4;
+        private TextBox txtPrice;
         private Button btnAddService;
+        private Button btnUpdatePrice;
+        private Button btnDeleteService;
+        private DataGridView dgvServices;
+        private Button btnReport;
         private Button btnLogout;
-        private Label label5;
     }
 }

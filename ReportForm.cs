@@ -10,9 +10,7 @@ namespace CarService
         int companyId;                 // কোন company র report
         string companyName = "";
 
-        Rectangle card;                // মাঝের কাচের কার্ড
-        Button btnRefresh = new Button();
-        Button btnClose = new Button();
+        Rectangle card = new Rectangle(20, 15, 1060, 710);   // মাঝের কাচের কার্ড (default size)
 
         // সংখ্যা গুলো
         int total, pending, inProgress, completed, emergency;
@@ -23,6 +21,11 @@ namespace CarService
         Color demandColor = Color.FromArgb(255, 214, 102);   // হলুদ: booking সংখ্যা
         Color incomeColor = Color.FromArgb(110, 231, 183);   // সবুজ: আয়
 
+        // Visual Studio Designer-এ ফর্ম খোলার জন্য parameterless constructor
+        public ReportForm() : this(0)
+        {
+        }
+
         public ReportForm(int id)
         {
             InitializeComponent();
@@ -30,13 +33,7 @@ namespace CarService
             SetupOnce();
             DoLayout();
 
-            // event গুলো জুড়ে দেওয়া
-            this.Paint -= ReportForm_Paint;
-            this.Paint += ReportForm_Paint;
-            this.Resize -= ReportForm_Resize;
-            this.Resize += ReportForm_Resize;
-            this.Load -= ReportForm_Load;
-            this.Load += ReportForm_Load;
+            // Form event Designer.cs-এ জুড়ে আছে; code দিয়ে বানানো বাটন এখানে জুড়ে দেওয়া হলো
             btnRefresh.Click -= btnRefresh_Click;
             btnRefresh.Click += btnRefresh_Click;
             btnClose.Click -= btnClose_Click;
@@ -53,9 +50,6 @@ namespace CarService
             this.MinimumSize = new Size(1000, 720);
             this.ClientSize = new Size(1100, 740);
             this.DoubleBuffered = true;
-
-            this.Controls.Add(btnRefresh);
-            this.Controls.Add(btnClose);
         }
 
         // window এর মাপ অনুযায়ী কার্ড আর বাটন বসানো
@@ -148,6 +142,11 @@ namespace CarService
 
         private void ReportForm_Load(object sender, EventArgs e)
         {
+            if (DesignMode)
+            {
+                return;
+            }
+
             LoadData();
         }
 

@@ -6,13 +6,7 @@ namespace CarService
 {
     public partial class SuperAdminForm : Form
     {
-        Rectangle card;                                  // মাঝের কাচের কার্ড
-        Label lblReq;                                    // "Company Requests" লেখা
-        Label lblUsers;                                  // "All Users" লেখা
-        DataGridView dgvRequests = new DataGridView();   // অনুরোধের table (code দিয়ে বানানো)
-        Button btnAccept = new Button();                 // Accept বাটন (code দিয়ে বানানো)
-        Button btnReject = new Button();                 // Reject বাটন (code দিয়ে বানানো)
-        Button btnOverview = new Button();               // Overview and Charts বাটন (code দিয়ে বানানো)
+        Rectangle card = new Rectangle(20, 15, 960, 650);   // মাঝের কাচের কার্ড (default size)
 
         public SuperAdminForm()
         {
@@ -20,27 +14,16 @@ namespace CarService
             SetupOnce();
             DoLayout();
 
-            // event গুলো জুড়ে দেওয়া
-            this.Paint -= SuperAdminForm_Paint;
-            this.Paint += SuperAdminForm_Paint;
-            this.Resize -= SuperAdminForm_Resize;
-            this.Resize += SuperAdminForm_Resize;
-            this.Load -= SuperAdminForm_Load;
-            this.Load += SuperAdminForm_Load;
+            // Design-এর কম্পোনেন্টগুলোর event Designer.cs-এ জুড়ে আছে।
+            // এখানে শুধু code দিয়ে বানানো control গুলোর event জুড়ে দেওয়া হলো।
             btnAccept.Click -= btnAccept_Click;
             btnAccept.Click += btnAccept_Click;
             btnReject.Click -= btnReject_Click;
             btnReject.Click += btnReject_Click;
             btnOverview.Click -= btnOverview_Click;
             btnOverview.Click += btnOverview_Click;
-            btnDelete.Click -= btnDelete_Click;
-            btnDelete.Click += btnDelete_Click;
-            btnLogout.Click -= btnLogout_Click;
-            btnLogout.Click += btnLogout_Click;
             dgvRequests.CellFormatting -= Grid_CellFormatting;
             dgvRequests.CellFormatting += Grid_CellFormatting;
-            dgvData.CellFormatting -= Grid_CellFormatting;
-            dgvData.CellFormatting += Grid_CellFormatting;
         }
 
         // যেসব সেটিং একবারই দিতে হয়
@@ -54,31 +37,6 @@ namespace CarService
             this.MinimumSize = new Size(900, 640);
             this.ClientSize = new Size(1000, 680);
             this.DoubleBuffered = true;
-
-            // পুরনো Label গুলো লুকাও
-            foreach (Control c in this.Controls)
-            {
-                if (c is Label)
-                {
-                    c.Visible = false;
-                }
-            }
-
-            // আগের "Add Admin" এর ঘর আর বাটন আর লাগছে না
-            txtName.Visible = false;
-            txtUser.Visible = false;
-            txtPass.Visible = false;
-            btnAdd.Visible = false;
-
-            lblReq = Theme.MakeLabel("Company Requests (Pending or Rejected)", 14, true, 0, 0);
-            lblUsers = Theme.MakeLabel("All Users and Companies", 14, true, 0, 0);
-            this.Controls.Add(lblReq);
-            this.Controls.Add(lblUsers);
-
-            this.Controls.Add(dgvRequests);
-            this.Controls.Add(btnAccept);
-            this.Controls.Add(btnReject);
-            this.Controls.Add(btnOverview);
 
             Theme.StyleGrid(dgvRequests);
             Theme.StyleGrid(dgvData);
@@ -191,6 +149,11 @@ namespace CarService
 
         private void SuperAdminForm_Load(object sender, EventArgs e)
         {
+            if (DesignMode)
+            {
+                return;
+            }
+
             LoadAll();
         }
 
@@ -292,15 +255,6 @@ namespace CarService
         private void btnLogout_Click(object sender, EventArgs e)
         {
             this.Close();
-        }
-
-        // Design থেকে জুড়ে থাকা পুরনো event গুলো (কিছু করে না)
-        private void btnAdd_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void textBox1_TextChanged(object sender, EventArgs e)
-        {
         }
     }
 }

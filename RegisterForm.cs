@@ -6,16 +6,7 @@ namespace CarService
 {
     public partial class RegisterForm : Form
     {
-        Rectangle card;                 // মাঝের কাচের কার্ড
-        Label lblCapName;               // ঘরের উপরের নাম গুলো
-        Label lblCapUser;
-        Label lblCapPass;
-        Label lblCapType;
-        Label lblCapCompany;
-        Label lblNote;
-        ComboBox cmbType = new ComboBox();     // Customer নাকি Company (code দিয়ে বানানো)
-        TextBox txtCompany = new TextBox();    // Company এর নাম (code দিয়ে বানানো)
-        Button btnBack = new Button();         // Back to Login বাটন
+        Rectangle card = new Rectangle(50, 70, 460, 580);   // মাঝের কাচের কার্ড (Customer mode)
 
         // Company বাছা থাকলে true
         bool CompanyMode
@@ -29,17 +20,25 @@ namespace CarService
             SetupOnce();
             DoLayout();
 
-            // event গুলো জুড়ে দেওয়া
-            this.Paint -= RegisterForm_Paint;
-            this.Paint += RegisterForm_Paint;
-            this.Resize -= RegisterForm_Resize;
-            this.Resize += RegisterForm_Resize;
-            btnSave.Click -= btnSave_Click;
-            btnSave.Click += btnSave_Click;
+            // Design-এর কম্পোনেন্টগুলোর event Designer.cs-এ জুড়ে আছে।
+            // এখানে শুধু code দিয়ে বানানো control গুলোর event জুড়ে দেওয়া হলো।
             btnBack.Click -= btnBack_Click;
             btnBack.Click += btnBack_Click;
             cmbType.SelectedIndexChanged -= cmbType_SelectedIndexChanged;
             cmbType.SelectedIndexChanged += cmbType_SelectedIndexChanged;
+
+            txtCompany.Click -= txtCompany_Click;
+            txtCompany.Click += txtCompany_Click;
+            lblCapName.Click -= lblCapName_Click;
+            lblCapName.Click += lblCapName_Click;
+            lblCapUser.Click -= lblCapUser_Click;
+            lblCapUser.Click += lblCapUser_Click;
+            lblCapPass.Click -= lblCapPass_Click;
+            lblCapPass.Click += lblCapPass_Click;
+            lblCapType.Click -= lblCapType_Click;
+            lblCapType.Click += lblCapType_Click;
+            lblCapCompany.Click -= lblCapCompany_Click;
+            lblCapCompany.Click += lblCapCompany_Click;
         }
 
         // যেসব সেটিং একবারই দিতে হয়
@@ -54,44 +53,24 @@ namespace CarService
             this.ClientSize = new Size(560, 720);
             this.DoubleBuffered = true;
 
-            // পুরনো Label আর ComboBox লুকাও
-            foreach (Control c in this.Controls)
-            {
-                if (c is Label || c is ComboBox)
-                {
-                    c.Visible = false;
-                }
-            }
-
-            lblCapName = Theme.MakeLabel("Full Name", 12, true, 0, 0);
-            lblCapUser = Theme.MakeLabel("Username", 12, true, 0, 0);
-            lblCapPass = Theme.MakeLabel("Password", 12, true, 0, 0);
-            lblCapType = Theme.MakeLabel("Register As", 12, true, 0, 0);
-            lblCapCompany = Theme.MakeLabel("Company Name", 12, true, 0, 0);
-
-            lblNote = Theme.MakeLabel("Companies can log in after the Super Admin approves.", 9, false, 0, 0);
-            lblNote.AutoSize = false;
-            lblNote.TextAlign = ContentAlignment.MiddleCenter;
-
             // Customer / Company তালিকা
             cmbType.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbType.Items.Add("Customer");
-            cmbType.Items.Add("Company (needs approval)");
-            cmbType.SelectedIndex = 0;
+            if (cmbType.Items.Count == 0)
+            {
+                cmbType.Items.Add("Customer");
+                cmbType.Items.Add("Company (needs approval)");
+            }
+            if (cmbType.SelectedIndex < 0)
+            {
+                cmbType.SelectedIndex = 0;
+            }
             cmbType.FlatStyle = FlatStyle.Flat;
             cmbType.BackColor = Theme.Dark;
             cmbType.ForeColor = Color.White;
             cmbType.Font = new Font("Segoe UI", 11);
 
-            this.Controls.Add(lblCapName);
-            this.Controls.Add(lblCapUser);
-            this.Controls.Add(lblCapPass);
-            this.Controls.Add(lblCapType);
-            this.Controls.Add(lblCapCompany);
-            this.Controls.Add(lblNote);
-            this.Controls.Add(cmbType);
-            this.Controls.Add(txtCompany);
-            this.Controls.Add(btnBack);
+            lblNote.AutoSize = false;
+            lblNote.TextAlign = ContentAlignment.MiddleCenter;
 
             txtPass.UseSystemPasswordChar = true;
         }
@@ -190,6 +169,16 @@ namespace CarService
             }
         }
 
+        private void txtName_Click(object? sender, EventArgs e) => txtName.SelectAll();
+        private void txtUser_Click(object? sender, EventArgs e) => txtUser.SelectAll();
+        private void txtPass_Click(object? sender, EventArgs e) => txtPass.SelectAll();
+        private void txtCompany_Click(object? sender, EventArgs e) => txtCompany.SelectAll();
+        private void lblCapName_Click(object? sender, EventArgs e) => txtName.Focus();
+        private void lblCapUser_Click(object? sender, EventArgs e) => txtUser.Focus();
+        private void lblCapPass_Click(object? sender, EventArgs e) => txtPass.Focus();
+        private void lblCapType_Click(object? sender, EventArgs e) => cmbType.Focus();
+        private void lblCapCompany_Click(object? sender, EventArgs e) => txtCompany.Focus();
+
         // Register button
         private void btnSave_Click(object sender, EventArgs e)
         {
@@ -257,9 +246,24 @@ namespace CarService
             this.Close();
         }
 
-        // Design থেকে ভুলে জুড়ে যাওয়া Load event (কিছু করে না)
-        private void RegisterForm_Load(object sender, EventArgs e)
+        private void txtPass_TextChanged(object sender, EventArgs e)
         {
+
+        }
+
+        private void lblCapName_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblCapPass_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmbType_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+
         }
     }
 }

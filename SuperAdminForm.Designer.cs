@@ -28,150 +28,219 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
-            label2 = new Label();
-            label3 = new Label();
-            label4 = new Label();
-            label5 = new Label();
-            dgvData = new DataGridView();
-            txtName = new TextBox();
-            txtUser = new TextBox();
-            txtPass = new TextBox();
-            backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
-            btnAdd = new Button();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            btnOverview = new Button();
+            lblReq = new Label();
+            dgvRequests = new DataGridView();
+            btnAccept = new Button();
+            btnReject = new Button();
+            lblUsers = new Label();
             btnDelete = new Button();
             btnLogout = new Button();
+            dgvData = new DataGridView();
+            ((System.ComponentModel.ISupportInitialize)dgvRequests).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvData).BeginInit();
             SuspendLayout();
             // 
-            // label1
+            // btnOverview
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(0, 222);
-            label1.Name = "label1";
-            label1.Size = new Size(95, 28);
-            label1.TabIndex = 0;
-            label1.Text = "All Users";
+            btnOverview.BackColor = Color.White;
+            btnOverview.Cursor = Cursors.Hand;
+            btnOverview.FlatAppearance.BorderSize = 0;
+            btnOverview.FlatAppearance.MouseOverBackColor = Color.FromArgb(240, 230, 250);
+            btnOverview.FlatStyle = FlatStyle.Flat;
+            btnOverview.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnOverview.ForeColor = Color.Black;
+            btnOverview.Location = new Point(720, 35);
+            btnOverview.Name = "btnOverview";
+            btnOverview.Size = new Size(220, 40);
+            btnOverview.TabIndex = 0;
+            btnOverview.Text = "Overview and Charts";
+            btnOverview.UseVisualStyleBackColor = false;
             // 
-            // label2
+            // lblReq
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(28, 76);
-            label2.Name = "label2";
-            label2.Size = new Size(68, 28);
-            label2.TabIndex = 1;
-            label2.Text = "Name";
+            lblReq.AutoSize = true;
+            lblReq.BackColor = Color.Transparent;
+            lblReq.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblReq.ForeColor = Color.White;
+            lblReq.Location = new Point(60, 95);
+            lblReq.Name = "lblReq";
+            lblReq.Size = new Size(365, 32);
+            lblReq.TabIndex = 1;
+            lblReq.Text = "Company Requests (Pending or Rejected)";
             // 
-            // label3
+            // dgvRequests
             // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(28, 108);
-            label3.Name = "label3";
-            label3.Size = new Size(106, 28);
-            label3.TabIndex = 2;
-            label3.Text = "Username";
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(110, 70, 170);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(110, 70, 170);
+            dgvRequests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(235, 225, 250);
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(40, 20, 80);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(150, 105, 190);
+            dataGridViewCellStyle2.SelectionForeColor = Color.White;
+            dgvRequests.DefaultCellStyle = dataGridViewCellStyle2;
+            dgvRequests.AllowUserToAddRows = false;
+            dgvRequests.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvRequests.BackgroundColor = Color.FromArgb(70, 45, 130);
+            dgvRequests.BorderStyle = BorderStyle.None;
+            dgvRequests.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvRequests.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dgvRequests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvRequests.EnableHeadersVisualStyles = false;
+            dgvRequests.GridColor = Color.FromArgb(200, 180, 230);
+            dgvRequests.Location = new Point(60, 129);
+            dgvRequests.MultiSelect = false;
+            dgvRequests.Name = "dgvRequests";
+            dgvRequests.ReadOnly = true;
+            dgvRequests.RowHeadersVisible = false;
+            dgvRequests.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvRequests.Size = new Size(880, 140);
+            dgvRequests.TabIndex = 2;
             // 
-            // label4
+            // btnAccept
             // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(28, 144);
-            label4.Name = "label4";
-            label4.Size = new Size(101, 28);
-            label4.TabIndex = 3;
-            label4.Text = "Password";
+            btnAccept.BackColor = Color.White;
+            btnAccept.Cursor = Cursors.Hand;
+            btnAccept.FlatAppearance.BorderSize = 0;
+            btnAccept.FlatAppearance.MouseOverBackColor = Color.FromArgb(240, 230, 250);
+            btnAccept.FlatStyle = FlatStyle.Flat;
+            btnAccept.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnAccept.ForeColor = Color.Black;
+            btnAccept.Location = new Point(60, 283);
+            btnAccept.Name = "btnAccept";
+            btnAccept.Size = new Size(170, 42);
+            btnAccept.TabIndex = 3;
+            btnAccept.Text = "Accept";
+            btnAccept.UseVisualStyleBackColor = false;
             // 
-            // label5
+            // btnReject
             // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(276, -2);
-            label5.Name = "label5";
-            label5.Size = new Size(279, 54);
-            label5.TabIndex = 4;
-            label5.Text = "Super Admin ";
+            btnReject.BackColor = Color.FromArgb(131, 107, 174);
+            btnReject.Cursor = Cursors.Hand;
+            btnReject.FlatAppearance.BorderColor = Color.White;
+            btnReject.FlatAppearance.BorderSize = 2;
+            btnReject.FlatAppearance.MouseOverBackColor = Color.FromArgb(162, 144, 194);
+            btnReject.FlatStyle = FlatStyle.Flat;
+            btnReject.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnReject.ForeColor = Color.White;
+            btnReject.Location = new Point(250, 283);
+            btnReject.Name = "btnReject";
+            btnReject.Size = new Size(170, 42);
+            btnReject.TabIndex = 4;
+            btnReject.Text = "Reject";
+            btnReject.UseVisualStyleBackColor = false;
             // 
-            // dgvData
+            // lblUsers
             // 
-            dgvData.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvData.Location = new Point(0, 253);
-            dgvData.Name = "dgvData";
-            dgvData.RowHeadersWidth = 51;
-            dgvData.Size = new Size(799, 201);
-            dgvData.TabIndex = 5;
-            // 
-            // txtName
-            // 
-            txtName.Location = new Point(169, 73);
-            txtName.Name = "txtName";
-            txtName.Size = new Size(125, 27);
-            txtName.TabIndex = 6;
-            txtName.TextChanged += textBox1_TextChanged;
-            // 
-            // txtUser
-            // 
-            txtUser.Location = new Point(169, 105);
-            txtUser.Name = "txtUser";
-            txtUser.Size = new Size(125, 27);
-            txtUser.TabIndex = 7;
-            // 
-            // txtPass
-            // 
-            txtPass.Location = new Point(169, 138);
-            txtPass.Name = "txtPass";
-            txtPass.Size = new Size(125, 27);
-            txtPass.TabIndex = 8;
-            // 
-            // btnAdd
-            // 
-            btnAdd.Location = new Point(169, 189);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(94, 29);
-            btnAdd.TabIndex = 9;
-            btnAdd.Text = "Add Admin";
-            btnAdd.UseVisualStyleBackColor = true;
+            lblUsers.AutoSize = true;
+            lblUsers.BackColor = Color.Transparent;
+            lblUsers.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblUsers.ForeColor = Color.White;
+            lblUsers.Location = new Point(60, 359);
+            lblUsers.Name = "lblUsers";
+            lblUsers.Size = new Size(229, 32);
+            lblUsers.TabIndex = 5;
+            lblUsers.Text = "All Users and Companies";
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(394, 189);
+            btnDelete.BackColor = Color.FromArgb(138, 111, 179);
+            btnDelete.Cursor = Cursors.Hand;
+            btnDelete.FlatAppearance.BorderColor = Color.White;
+            btnDelete.FlatAppearance.BorderSize = 2;
+            btnDelete.FlatAppearance.MouseOverBackColor = Color.FromArgb(167, 147, 198);
+            btnDelete.FlatStyle = FlatStyle.Flat;
+            btnDelete.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnDelete.ForeColor = Color.White;
+            btnDelete.Location = new Point(580, 351);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(94, 29);
-            btnDelete.TabIndex = 10;
-            btnDelete.Text = "Delete Admin";
-            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Size = new Size(170, 42);
+            btnDelete.TabIndex = 6;
+            btnDelete.Text = "Delete Company";
+            btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Click += btnDelete_Click;
             // 
             // btnLogout
             // 
-            btnLogout.Location = new Point(591, 189);
+            btnLogout.BackColor = Color.FromArgb(138, 111, 179);
+            btnLogout.Cursor = Cursors.Hand;
+            btnLogout.FlatAppearance.BorderColor = Color.White;
+            btnLogout.FlatAppearance.BorderSize = 2;
+            btnLogout.FlatAppearance.MouseOverBackColor = Color.FromArgb(167, 147, 198);
+            btnLogout.FlatStyle = FlatStyle.Flat;
+            btnLogout.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnLogout.ForeColor = Color.White;
+            btnLogout.Location = new Point(770, 351);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(94, 29);
-            btnLogout.TabIndex = 11;
+            btnLogout.Size = new Size(170, 42);
+            btnLogout.TabIndex = 7;
             btnLogout.Text = "Logout";
-            btnLogout.UseVisualStyleBackColor = true;
+            btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click;
+            // 
+            // dgvData
+            // 
+            dataGridViewCellStyle3.BackColor = Color.FromArgb(110, 70, 170);
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle3.ForeColor = Color.White;
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(110, 70, 170);
+            dgvData.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle4.BackColor = Color.FromArgb(235, 225, 250);
+            dataGridViewCellStyle4.ForeColor = Color.FromArgb(40, 20, 80);
+            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(150, 105, 190);
+            dataGridViewCellStyle4.SelectionForeColor = Color.White;
+            dgvData.DefaultCellStyle = dataGridViewCellStyle4;
+            dgvData.AllowUserToAddRows = false;
+            dgvData.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvData.BackgroundColor = Color.FromArgb(70, 45, 130);
+            dgvData.BorderStyle = BorderStyle.None;
+            dgvData.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvData.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dgvData.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvData.EnableHeadersVisualStyles = false;
+            dgvData.GridColor = Color.FromArgb(200, 180, 230);
+            dgvData.Location = new Point(60, 409);
+            dgvData.MultiSelect = false;
+            dgvData.Name = "dgvData";
+            dgvData.ReadOnly = true;
+            dgvData.RowHeadersVisible = false;
+            dgvData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvData.Size = new Size(880, 226);
+            dgvData.TabIndex = 8;
+            dgvData.CellFormatting += Grid_CellFormatting;
             // 
             // SuperAdminForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(128, 128, 255);
-            ClientSize = new Size(800, 450);
+            AutoScaleMode = AutoScaleMode.None;
+            BackColor = Color.FromArgb(52, 32, 120);
+            ClientSize = new Size(1000, 680);
+            Controls.Add(dgvData);
             Controls.Add(btnLogout);
             Controls.Add(btnDelete);
-            Controls.Add(btnAdd);
-            Controls.Add(txtPass);
-            Controls.Add(txtUser);
-            Controls.Add(txtName);
-            Controls.Add(dgvData);
-            Controls.Add(label5);
-            Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(label2);
-            Controls.Add(label1);
+            Controls.Add(lblUsers);
+            Controls.Add(btnReject);
+            Controls.Add(btnAccept);
+            Controls.Add(dgvRequests);
+            Controls.Add(lblReq);
+            Controls.Add(btnOverview);
+            DoubleBuffered = true;
+            FormBorderStyle = FormBorderStyle.Sizable;
+            MaximizeBox = true;
+            MinimumSize = new Size(900, 640);
             Name = "SuperAdminForm";
-            Text = "SuperAdminForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "SuperAdmin Dashboard";
+            Load += SuperAdminForm_Load;
+            Paint += SuperAdminForm_Paint;
+            Resize += SuperAdminForm_Resize;
+            ((System.ComponentModel.ISupportInitialize)dgvRequests).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvData).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -179,18 +248,14 @@
 
         #endregion
 
-        private Label label1;
-        private Label label2;
-        private Label label3;
-        private Label label4;
-        private Label label5;
-        private DataGridView dgvData;
-        private TextBox txtName;
-        private TextBox txtUser;
-        private TextBox txtPass;
-        private System.ComponentModel.BackgroundWorker backgroundWorker1;
-        private Button btnAdd;
+        private Button btnOverview;
+        private Label lblReq;
+        private DataGridView dgvRequests;
+        private Button btnAccept;
+        private Button btnReject;
+        private Label lblUsers;
         private Button btnDelete;
         private Button btnLogout;
+        private DataGridView dgvData;
     }
 }

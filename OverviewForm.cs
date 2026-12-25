@@ -6,9 +6,7 @@ namespace CarService
 {
     public partial class OverviewForm : Form
     {
-        Rectangle card;                              // মাঝের কাচের কার্ড
-        Button btnRefresh = new Button();
-        Button btnClose = new Button();
+        Rectangle card = new Rectangle(20, 15, 1060, 710);   // মাঝের কাচের কার্ড (default size)
 
         // সংখ্যা গুলো
         int companies, pendingRequests, customers, totalBookings, completed, emergency;
@@ -26,13 +24,7 @@ namespace CarService
             SetupOnce();
             DoLayout();
 
-            // event গুলো জুড়ে দেওয়া
-            this.Paint -= OverviewForm_Paint;
-            this.Paint += OverviewForm_Paint;
-            this.Resize -= OverviewForm_Resize;
-            this.Resize += OverviewForm_Resize;
-            this.Load -= OverviewForm_Load;
-            this.Load += OverviewForm_Load;
+            // Form event Designer.cs-এ জুড়ে আছে; code দিয়ে বানানো বাটন এখানে জুড়ে দেওয়া হলো
             btnRefresh.Click -= btnRefresh_Click;
             btnRefresh.Click += btnRefresh_Click;
             btnClose.Click -= btnClose_Click;
@@ -49,9 +41,6 @@ namespace CarService
             this.MinimumSize = new Size(1000, 720);
             this.ClientSize = new Size(1100, 740);
             this.DoubleBuffered = true;
-
-            this.Controls.Add(btnRefresh);
-            this.Controls.Add(btnClose);
         }
 
         // window এর মাপ অনুযায়ী কার্ড আর বাটন বসানো
@@ -136,6 +125,11 @@ namespace CarService
 
         private void OverviewForm_Load(object sender, EventArgs e)
         {
+            if (DesignMode)
+            {
+                return;
+            }
+
             LoadData();
         }
 

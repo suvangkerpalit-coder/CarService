@@ -28,143 +28,240 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
-            label2 = new Label();
-            label3 = new Label();
+            lblNote = new Label();
+            lblCapName = new Label();
             txtName = new TextBox();
+            lblCapUser = new Label();
             txtUser = new TextBox();
+            lblCapPass = new Label();
             txtPass = new TextBox();
+            lblCapType = new Label();
+            cmbType = new ComboBox();
+            lblCapCompany = new Label();
+            txtCompany = new TextBox();
             btnSave = new Button();
-            label4 = new Label();
-            label5 = new Label();
-            cmbRole = new ComboBox();
+            btnBack = new Button();
             SuspendLayout();
             // 
-            // label1
+            // lblNote
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(110, 118);
-            label1.Name = "label1";
-            label1.Size = new Size(68, 28);
-            label1.TabIndex = 0;
-            label1.Text = "Name";
+            lblNote.BackColor = Color.Transparent;
+            lblNote.Font = new Font("Segoe UI", 9F);
+            lblNote.ForeColor = Color.White;
+            lblNote.Location = new Point(44, 41);
+            lblNote.Name = "lblNote";
+            lblNote.Size = new Size(460, 24);
+            lblNote.TabIndex = 0;
+            lblNote.Text = "Companies can log in after the Super Admin approves.";
+            lblNote.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // label2
+            // lblCapName
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(110, 174);
-            label2.Name = "label2";
-            label2.Size = new Size(106, 28);
-            label2.TabIndex = 1;
-            label2.Text = "Username";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(110, 227);
-            label3.Name = "label3";
-            label3.Size = new Size(101, 28);
-            label3.TabIndex = 2;
-            label3.Text = "Password";
+            lblCapName.AutoSize = true;
+            lblCapName.BackColor = Color.Transparent;
+            lblCapName.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblCapName.ForeColor = Color.White;
+            lblCapName.Location = new Point(93, 100);
+            lblCapName.Name = "lblCapName";
+            lblCapName.Size = new Size(108, 28);
+            lblCapName.TabIndex = 1;
+            lblCapName.Text = "Full Name";
+            lblCapName.Click += lblCapName_Click_1;
             // 
             // txtName
             // 
-            txtName.Location = new Point(310, 122);
+            txtName.BackColor = Color.FromArgb(120, 99, 166);
+            txtName.BorderStyle = BorderStyle.None;
+            txtName.Font = new Font("Segoe UI", 12F);
+            txtName.ForeColor = Color.White;
+            txtName.Location = new Point(93, 150);
             txtName.Name = "txtName";
-            txtName.Size = new Size(151, 27);
-            txtName.TabIndex = 3;
+            txtName.Size = new Size(360, 27);
+            txtName.TabIndex = 2;
             txtName.TextAlign = HorizontalAlignment.Center;
+            txtName.Click += txtName_Click;
+            // 
+            // lblCapUser
+            // 
+            lblCapUser.AutoSize = true;
+            lblCapUser.BackColor = Color.Transparent;
+            lblCapUser.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblCapUser.ForeColor = Color.White;
+            lblCapUser.Location = new Point(93, 213);
+            lblCapUser.Name = "lblCapUser";
+            lblCapUser.Size = new Size(106, 28);
+            lblCapUser.TabIndex = 3;
+            lblCapUser.Text = "Username";
             // 
             // txtUser
             // 
-            txtUser.Location = new Point(310, 178);
+            txtUser.BackColor = Color.FromArgb(129, 105, 173);
+            txtUser.BorderStyle = BorderStyle.None;
+            txtUser.Font = new Font("Segoe UI", 12F);
+            txtUser.ForeColor = Color.White;
+            txtUser.Location = new Point(93, 253);
             txtUser.Name = "txtUser";
-            txtUser.Size = new Size(151, 27);
+            txtUser.Size = new Size(360, 27);
             txtUser.TabIndex = 4;
+            txtUser.Click += txtUser_Click;
+            // 
+            // lblCapPass
+            // 
+            lblCapPass.AutoSize = true;
+            lblCapPass.BackColor = Color.Transparent;
+            lblCapPass.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblCapPass.ForeColor = Color.White;
+            lblCapPass.Location = new Point(93, 318);
+            lblCapPass.Name = "lblCapPass";
+            lblCapPass.Size = new Size(101, 28);
+            lblCapPass.TabIndex = 5;
+            lblCapPass.Text = "Password";
+            lblCapPass.Click += lblCapPass_Click_1;
             // 
             // txtPass
             // 
-            txtPass.Location = new Point(310, 231);
+            txtPass.BackColor = Color.FromArgb(138, 111, 178);
+            txtPass.BorderStyle = BorderStyle.None;
+            txtPass.Font = new Font("Segoe UI", 12F);
+            txtPass.ForeColor = Color.White;
+            txtPass.Location = new Point(93, 361);
             txtPass.Name = "txtPass";
-            txtPass.Size = new Size(151, 27);
-            txtPass.TabIndex = 5;
+            txtPass.Size = new Size(360, 27);
+            txtPass.TabIndex = 6;
+            txtPass.UseSystemPasswordChar = true;
+            txtPass.Click += txtPass_Click;
+            txtPass.TextChanged += txtPass_TextChanged;
+            // 
+            // lblCapType
+            // 
+            lblCapType.AutoSize = true;
+            lblCapType.BackColor = Color.Transparent;
+            lblCapType.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblCapType.ForeColor = Color.White;
+            lblCapType.Location = new Point(93, 415);
+            lblCapType.Name = "lblCapType";
+            lblCapType.Size = new Size(119, 28);
+            lblCapType.TabIndex = 7;
+            lblCapType.Text = "Register As";
+            // 
+            // cmbType
+            // 
+            cmbType.BackColor = Color.FromArgb(70, 45, 130);
+            cmbType.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbType.FlatStyle = FlatStyle.Flat;
+            cmbType.Font = new Font("Segoe UI", 11F);
+            cmbType.ForeColor = Color.White;
+            cmbType.FormattingEnabled = true;
+            cmbType.Items.AddRange(new object[] { "Customer", "Company (needs approval)" });
+            cmbType.Location = new Point(100, 458);
+            cmbType.Name = "cmbType";
+            cmbType.Size = new Size(360, 33);
+            cmbType.TabIndex = 8;
+            cmbType.SelectedIndexChanged += cmbType_SelectedIndexChanged_1;
+            // 
+            // lblCapCompany
+            // 
+            lblCapCompany.AutoSize = true;
+            lblCapCompany.BackColor = Color.Transparent;
+            lblCapCompany.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblCapCompany.ForeColor = Color.White;
+            lblCapCompany.Location = new Point(100, 510);
+            lblCapCompany.Name = "lblCapCompany";
+            lblCapCompany.Size = new Size(162, 28);
+            lblCapCompany.TabIndex = 9;
+            lblCapCompany.Text = "Company Name";
+            lblCapCompany.Visible = false;
+            // 
+            // txtCompany
+            // 
+            txtCompany.BackColor = Color.FromArgb(154, 124, 191);
+            txtCompany.BorderStyle = BorderStyle.None;
+            txtCompany.Font = new Font("Segoe UI", 12F);
+            txtCompany.ForeColor = Color.White;
+            txtCompany.Location = new Point(100, 538);
+            txtCompany.Name = "txtCompany";
+            txtCompany.Size = new Size(360, 27);
+            txtCompany.TabIndex = 10;
+            txtCompany.Visible = false;
+            txtCompany.Click += txtCompany_Click;
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(341, 356);
+            btnSave.BackColor = Color.White;
+            btnSave.Cursor = Cursors.Hand;
+            btnSave.FlatAppearance.BorderSize = 0;
+            btnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(240, 230, 250);
+            btnSave.FlatStyle = FlatStyle.Flat;
+            btnSave.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnSave.ForeColor = Color.Black;
+            btnSave.Location = new Point(100, 638);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(94, 29);
-            btnSave.TabIndex = 6;
+            btnSave.Size = new Size(360, 44);
+            btnSave.TabIndex = 11;
             btnSave.Text = "Register";
-            btnSave.UseVisualStyleBackColor = true;
+            btnSave.UseVisualStyleBackColor = false;
+            btnSave.Click += btnSave_Click;
             // 
-            // label4
+            // btnBack
             // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(227, 29);
-            label4.Name = "label4";
-            label4.Size = new Size(287, 54);
-            label4.TabIndex = 7;
-            label4.Text = "Register Form";
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(110, 280);
-            label5.Name = "label5";
-            label5.Size = new Size(119, 28);
-            label5.TabIndex = 8;
-            label5.Text = "Register As";
-            // 
-            // cmbRole
-            // 
-            cmbRole.FormattingEnabled = true;
-            cmbRole.Location = new Point(310, 284);
-            cmbRole.Name = "cmbRole";
-            cmbRole.Size = new Size(151, 28);
-            cmbRole.TabIndex = 9;
+            btnBack.BackColor = Color.FromArgb(160, 128, 195);
+            btnBack.Cursor = Cursors.Hand;
+            btnBack.FlatAppearance.BorderColor = Color.White;
+            btnBack.FlatAppearance.BorderSize = 2;
+            btnBack.FlatAppearance.MouseOverBackColor = Color.FromArgb(184, 160, 210);
+            btnBack.FlatStyle = FlatStyle.Flat;
+            btnBack.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnBack.ForeColor = Color.White;
+            btnBack.Location = new Point(100, 578);
+            btnBack.Name = "btnBack";
+            btnBack.Size = new Size(360, 40);
+            btnBack.TabIndex = 12;
+            btnBack.Text = "Back to Login";
+            btnBack.UseVisualStyleBackColor = false;
             // 
             // RegisterForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            AutoSize = true;
-            BackColor = Color.FromArgb(128, 128, 255);
-            ClientSize = new Size(800, 450);
-            Controls.Add(cmbRole);
-            Controls.Add(label5);
-            Controls.Add(label4);
+            AutoScaleMode = AutoScaleMode.None;
+            BackColor = Color.FromArgb(52, 32, 120);
+            ClientSize = new Size(560, 720);
+            Controls.Add(btnBack);
             Controls.Add(btnSave);
+            Controls.Add(txtCompany);
+            Controls.Add(lblCapCompany);
+            Controls.Add(cmbType);
+            Controls.Add(lblCapType);
             Controls.Add(txtPass);
+            Controls.Add(lblCapPass);
             Controls.Add(txtUser);
+            Controls.Add(lblCapUser);
             Controls.Add(txtName);
-            Controls.Add(label3);
-            Controls.Add(label2);
-            Controls.Add(label1);
+            Controls.Add(lblCapName);
+            Controls.Add(lblNote);
+            DoubleBuffered = true;
+            MinimumSize = new Size(540, 720);
             Name = "RegisterForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "RegisterForm";
-            Load += RegisterForm_Load;
+            Text = "Register";
+            Paint += RegisterForm_Paint;
+            Resize += RegisterForm_Resize;
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label label1;
-        private Label label2;
-        private Label label3;
+        private Label lblNote;
+        private Label lblCapName;
         private TextBox txtName;
+        private Label lblCapUser;
         private TextBox txtUser;
+        private Label lblCapPass;
         private TextBox txtPass;
+        private Label lblCapType;
+        private ComboBox cmbType;
+        private Label lblCapCompany;
+        private TextBox txtCompany;
         private Button btnSave;
-        private Label label4;
-        private Label label5;
-        private ComboBox cmbRole;
+        private Button btnBack;
     }
 }

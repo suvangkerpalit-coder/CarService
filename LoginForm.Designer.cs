@@ -28,121 +28,187 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
+            lblTitle = new Label();
             txtUser = new TextBox();
             txtPass = new TextBox();
-            label2 = new Label();
-            btnLogin = new Button();
-            btnRegister = new Button();
-            label3 = new Label();
             btnShow = new Button();
+            chkRemember = new CheckBox();
+            lnkForgot = new Label();
+            btnLogin = new Button();
+            lblNoAccount = new Label();
+            btnRegister = new Button();
             SuspendLayout();
             // 
-            // label1
+            // lblTitle
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(98, 131);
-            label1.Name = "label1";
-            label1.Size = new Size(106, 28);
-            label1.TabIndex = 0;
-            label1.Text = "Username";
+            lblTitle.AutoSize = false;
+            lblTitle.BackColor = Color.Transparent;
+            lblTitle.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
+            lblTitle.ForeColor = Color.White;
+            lblTitle.Location = new Point(280, 50);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(340, 60);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "Login";
+            lblTitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // txtUser
             // 
-            txtUser.Location = new Point(288, 135);
+            txtUser.BackColor = Color.FromArgb(119, 97, 166);
+            txtUser.BorderStyle = BorderStyle.None;
+            txtUser.Font = new Font("Segoe UI", 12F);
+            txtUser.ForeColor = Color.White;
+            txtUser.Location = new Point(310, 150);
             txtUser.Name = "txtUser";
-            txtUser.Size = new Size(241, 27);
+            txtUser.PlaceholderText = "Username";
+            txtUser.Size = new Size(280, 26);
             txtUser.TabIndex = 1;
+            txtUser.Click += txtUser_Click;
             // 
             // txtPass
             // 
-            txtPass.Location = new Point(288, 231);
+            txtPass.BackColor = Color.FromArgb(130, 106, 174);
+            txtPass.BorderStyle = BorderStyle.None;
+            txtPass.Font = new Font("Segoe UI", 12F);
+            txtPass.ForeColor = Color.White;
+            txtPass.Location = new Point(310, 235);
             txtPass.Name = "txtPass";
-            txtPass.Size = new Size(241, 27);
+            txtPass.PlaceholderText = "Password";
+            txtPass.Size = new Size(210, 26);
             txtPass.TabIndex = 2;
             txtPass.UseSystemPasswordChar = true;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(103, 227);
-            label2.Name = "label2";
-            label2.Size = new Size(101, 28);
-            label2.TabIndex = 3;
-            label2.Text = "Password";
-            // 
-            // btnLogin
-            // 
-            btnLogin.Location = new Point(230, 350);
-            btnLogin.Name = "btnLogin";
-            btnLogin.Size = new Size(94, 29);
-            btnLogin.TabIndex = 4;
-            btnLogin.Text = "Login";
-            btnLogin.UseVisualStyleBackColor = true;
-            // 
-            // btnRegister
-            // 
-            btnRegister.Location = new Point(435, 350);
-            btnRegister.Name = "btnRegister";
-            btnRegister.Size = new Size(94, 29);
-            btnRegister.TabIndex = 5;
-            btnRegister.Text = "Register";
-            btnRegister.UseVisualStyleBackColor = true;
-            btnRegister.Click += btnRegister_Click;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(258, 9);
-            label3.Name = "label3";
-            label3.Size = new Size(271, 54);
-            label3.TabIndex = 6;
-            label3.Text = "LOGIN FROM";
+            txtPass.Click += txtPass_Click;
             // 
             // btnShow
             // 
-            btnShow.Location = new Point(562, 231);
+            btnShow.BackColor = Color.FromArgb(130, 106, 173);
+            btnShow.Cursor = Cursors.Hand;
+            btnShow.FlatAppearance.BorderSize = 0;
+            btnShow.FlatAppearance.MouseDownBackColor = Color.FromArgb(130, 106, 173);
+            btnShow.FlatAppearance.MouseOverBackColor = Color.FromArgb(130, 106, 173);
+            btnShow.FlatStyle = FlatStyle.Flat;
+            btnShow.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnShow.ForeColor = Color.White;
+            btnShow.Location = new Point(526, 232);
             btnShow.Name = "btnShow";
-            btnShow.Size = new Size(94, 29);
-            btnShow.TabIndex = 7;
+            btnShow.Size = new Size(64, 28);
+            btnShow.TabIndex = 3;
             btnShow.Text = "Show";
-            btnShow.UseVisualStyleBackColor = true;
+            btnShow.UseVisualStyleBackColor = false;
+            btnShow.Click += btnShow_Click;
+            // 
+            // chkRemember
+            // 
+            chkRemember.AutoSize = true;
+            chkRemember.BackColor = Color.Transparent;
+            chkRemember.Font = new Font("Segoe UI", 9F);
+            chkRemember.ForeColor = Color.White;
+            chkRemember.Location = new Point(310, 297);
+            chkRemember.Name = "chkRemember";
+            chkRemember.Size = new Size(107, 23);
+            chkRemember.TabIndex = 4;
+            chkRemember.Text = "Remember Me";
+            chkRemember.UseVisualStyleBackColor = false;
+            chkRemember.CheckedChanged += chkRemember_CheckedChanged;
+            // 
+            // lnkForgot
+            // 
+            lnkForgot.AutoSize = true;
+            lnkForgot.BackColor = Color.Transparent;
+            lnkForgot.Cursor = Cursors.Hand;
+            lnkForgot.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lnkForgot.ForeColor = Color.White;
+            lnkForgot.Location = new Point(470, 299);
+            lnkForgot.Name = "lnkForgot";
+            lnkForgot.Size = new Size(118, 20);
+            lnkForgot.TabIndex = 5;
+            lnkForgot.Text = "Forget Password";
+            lnkForgot.Click += lnkForgot_Click;
+            // 
+            // btnLogin
+            // 
+            btnLogin.BackColor = Color.White;
+            btnLogin.Cursor = Cursors.Hand;
+            btnLogin.FlatAppearance.BorderSize = 0;
+            btnLogin.FlatAppearance.MouseOverBackColor = Color.FromArgb(240, 230, 250);
+            btnLogin.FlatStyle = FlatStyle.Flat;
+            btnLogin.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnLogin.ForeColor = Color.Black;
+            btnLogin.Location = new Point(310, 350);
+            btnLogin.Name = "btnLogin";
+            btnLogin.Size = new Size(280, 42);
+            btnLogin.TabIndex = 6;
+            btnLogin.Text = "Log in";
+            btnLogin.UseVisualStyleBackColor = false;
+            btnLogin.Click += btnLogin_Click;
+            // 
+            // lblNoAccount
+            // 
+            lblNoAccount.AutoSize = true;
+            lblNoAccount.BackColor = Color.Transparent;
+            lblNoAccount.Font = new Font("Segoe UI", 9F);
+            lblNoAccount.ForeColor = Color.White;
+            lblNoAccount.Location = new Point(345, 421);
+            lblNoAccount.Name = "lblNoAccount";
+            lblNoAccount.Size = new Size(143, 20);
+            lblNoAccount.TabIndex = 7;
+            lblNoAccount.Text = "Don't have an account";
+            lblNoAccount.Click += lblNoAccount_Click;
+            // 
+            // btnRegister
+            // 
+            btnRegister.BackColor = Color.FromArgb(153, 123, 190);
+            btnRegister.Cursor = Cursors.Hand;
+            btnRegister.FlatAppearance.BorderSize = 0;
+            btnRegister.FlatAppearance.MouseDownBackColor = Color.FromArgb(153, 123, 190);
+            btnRegister.FlatAppearance.MouseOverBackColor = Color.FromArgb(153, 123, 190);
+            btnRegister.FlatStyle = FlatStyle.Flat;
+            btnRegister.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnRegister.ForeColor = Color.White;
+            btnRegister.Location = new Point(480, 416);
+            btnRegister.Name = "btnRegister";
+            btnRegister.Size = new Size(80, 28);
+            btnRegister.TabIndex = 8;
+            btnRegister.Text = "Register";
+            btnRegister.UseVisualStyleBackColor = false;
+            btnRegister.Click += btnRegister_Click;
             // 
             // LoginForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            AutoSize = true;
-            BackColor = Color.FromArgb(128, 128, 255);
-            ClientSize = new Size(800, 450);
-            Controls.Add(btnShow);
-            Controls.Add(label3);
+            AutoScaleMode = AutoScaleMode.None;
+            BackColor = Color.FromArgb(52, 32, 120);
+            ClientSize = new Size(900, 540);
             Controls.Add(btnRegister);
+            Controls.Add(lblNoAccount);
             Controls.Add(btnLogin);
-            Controls.Add(label2);
+            Controls.Add(lnkForgot);
+            Controls.Add(chkRemember);
+            Controls.Add(btnShow);
             Controls.Add(txtPass);
             Controls.Add(txtUser);
-            Controls.Add(label1);
+            Controls.Add(lblTitle);
+            DoubleBuffered = true;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "LoginForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Form1";
-            Load += LoginForm_Load;
+            Text = "Login";
+            Paint += LoginForm_Paint;
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label label1;
+        private Label lblTitle;
         private TextBox txtUser;
         private TextBox txtPass;
-        private Label label2;
-        private Button btnLogin;
-        private Button btnRegister;
-        private Label label3;
         private Button btnShow;
+        private CheckBox chkRemember;
+        private Label lnkForgot;
+        private Button btnLogin;
+        private Label lblNoAccount;
+        private Button btnRegister;
     }
 }

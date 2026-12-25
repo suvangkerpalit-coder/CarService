@@ -31,18 +31,12 @@ namespace CarService
         List<int> hitCompanyIds = new List<int>();
         int hitMode = 0;                     // 1 = এক service এর company তুলনা, 2 = সব service
 
-        Rectangle card;          // মাঝের কাচের কার্ড
-        Label lblCapServices;    // ঘরের উপরের নাম গুলো
-        Label lblCapCompany;
-        Label lblCapService;
-        Label lblCapCar;
-        Label lblWith;           // "Booking with: ..." লেখা
-        Label lnkClear = new Label();                    // "Clear selection" লেখা
-        ComboBox cmbCompany = new ComboBox();            // company বাছাই (code দিয়ে বানানো)
-        ComboBox cmbServiceFilter = new ComboBox();      // service বাছাই (code দিয়ে বানানো)
-        BufferedPanel pnlChart = new BufferedPanel();    // chart আঁকার জায়গা (code দিয়ে বানানো)
-        Button btnTabChart = new Button();               // Price Comparison ট্যাব
-        Button btnTabBookings = new Button();            // My Bookings ট্যাব
+        Rectangle card = new Rectangle(20, 15, 1060, 750);   // মাঝের কাচের কার্ড (default size)
+
+        // Visual Studio Designer-এ ফর্ম খোলার জন্য parameterless constructor
+        public CustomerForm() : this(0)
+        {
+        }
 
         public CustomerForm(int id)
         {
@@ -51,21 +45,8 @@ namespace CarService
             SetupOnce();
             DoLayout();
 
-            // event গুলো জুড়ে দেওয়া
-            this.Paint -= CustomerForm_Paint;
-            this.Paint += CustomerForm_Paint;
-            this.Resize -= CustomerForm_Resize;
-            this.Resize += CustomerForm_Resize;
-            this.Load -= CustomerForm_Load;
-            this.Load += CustomerForm_Load;
-            btnBook.Click -= btnBook_Click;
-            btnBook.Click += btnBook_Click;
-            btnLogout.Click -= btnLogout_Click;
-            btnLogout.Click += btnLogout_Click;
-            chkEmergency.CheckedChanged -= chkEmergency_CheckedChanged;
-            chkEmergency.CheckedChanged += chkEmergency_CheckedChanged;
-            clbServices.ItemCheck -= clbServices_ItemCheck;
-            clbServices.ItemCheck += clbServices_ItemCheck;
+            // Design-এর কম্পোনেন্টগুলোর event Designer.cs-এ জুড়ে আছে।
+            // এখানে শুধু code দিয়ে বানানো control গুলোর event জুড়ে দেওয়া হলো।
             lnkClear.Click -= lnkClear_Click;
             lnkClear.Click += lnkClear_Click;
             btnTabChart.Click -= btnTabChart_Click;
@@ -78,6 +59,17 @@ namespace CarService
             pnlChart.MouseClick += pnlChart_MouseClick;
             pnlChart.MouseMove -= pnlChart_MouseMove;
             pnlChart.MouseMove += pnlChart_MouseMove;
+
+            lblWith.Click -= lblWith_Click;
+            lblWith.Click += lblWith_Click;
+            lblCapServices.Click -= lblCapServices_Click;
+            lblCapServices.Click += lblCapServices_Click;
+            lblCapCompany.Click -= lblCapCompany_Click;
+            lblCapCompany.Click += lblCapCompany_Click;
+            lblCapService.Click -= lblCapService_Click;
+            lblCapService.Click += lblCapService_Click;
+            lblCapCar.Click -= lblCapCar_Click;
+            lblCapCar.Click += lblCapCar_Click;
         }
 
         // যেসব সেটিং একবারই দিতে হয়
@@ -91,48 +83,6 @@ namespace CarService
             this.MinimumSize = new Size(1000, 760);
             this.ClientSize = new Size(1100, 780);
             this.DoubleBuffered = true;
-
-            // পুরনো Label আর ComboBox লুকাও (lblTotal ছাড়া)
-            foreach (Control c in this.Controls)
-            {
-                if ((c is Label && c != lblTotal) || c is ComboBox)
-                {
-                    c.Visible = false;
-                }
-            }
-
-            lblCapServices = Theme.MakeLabel("Services (cheapest company first)", 12, true, 0, 0);
-            lblCapCompany = Theme.MakeLabel("Company", 12, true, 0, 0);
-            lblCapService = Theme.MakeLabel("Service", 12, true, 0, 0);
-            lblCapCar = Theme.MakeLabel("Car Number", 12, true, 0, 0);
-            lblWith = Theme.MakeLabel("Booking with: (tick a service)", 11, true, 0, 0);
-
-            // "Clear selection" লেখা, click করা যায়
-            lnkClear.Text = "Clear selection";
-            lnkClear.Font = new Font("Segoe UI", 9, FontStyle.Bold | FontStyle.Underline);
-            lnkClear.ForeColor = Color.White;
-            lnkClear.BackColor = Color.Transparent;
-            lnkClear.Cursor = Cursors.Hand;
-            lnkClear.AutoSize = true;
-
-            this.Controls.Add(lblCapServices);
-            this.Controls.Add(lblCapCompany);
-            this.Controls.Add(lblCapService);
-            this.Controls.Add(lblCapCar);
-            this.Controls.Add(lblWith);
-            this.Controls.Add(lnkClear);
-
-            // company আর service বাছাইয়ের দুটো তালিকা
-            StyleCombo(cmbCompany);
-            StyleCombo(cmbServiceFilter);
-            this.Controls.Add(cmbCompany);
-            this.Controls.Add(cmbServiceFilter);
-
-            // chart এর জায়গা আর দুটো ট্যাব
-            pnlChart.BackColor = Theme.Dark;
-            this.Controls.Add(pnlChart);
-            this.Controls.Add(btnTabChart);
-            this.Controls.Add(btnTabBookings);
 
             // service এর তালিকা
             clbServices.BorderStyle = BorderStyle.None;
@@ -265,6 +215,25 @@ namespace CarService
             ApplyTabs();
         }
 
+        private void txtCarNo_Click(object? sender, EventArgs e) => txtCarNo.SelectAll();
+        private void lblTotal_Click(object? sender, EventArgs e) => txtCarNo.Focus();
+        private void lblWith_Click(object? sender, EventArgs e) => clbServices.Focus();
+
+        private void dgvData_CellClick(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || !dgvData.Columns.Contains("CarNo"))
+            {
+                return;
+            }
+
+            txtCarNo.Text = Convert.ToString(dgvData.Rows[e.RowIndex].Cells["CarNo"].Value);
+        }
+
+        private void lblCapServices_Click(object? sender, EventArgs e) => clbServices.Focus();
+        private void lblCapCompany_Click(object? sender, EventArgs e) => cmbCompany.Focus();
+        private void lblCapService_Click(object? sender, EventArgs e) => cmbServiceFilter.Focus();
+        private void lblCapCar_Click(object? sender, EventArgs e) => txtCarNo.Focus();
+
         private void CustomerForm_Resize(object sender, EventArgs e)
         {
             DoLayout();
@@ -366,7 +335,6 @@ namespace CarService
                 decimal max = Convert.ToDecimal(rows[n - 1]["Price"]);
                 bool different = (n > 1 && max > min);
 
-                // উপরের ডানে: কত টাকা বাঁচানো যায়
                 if (different)
                 {
                     string save = "Save up to " + (max - min).ToString("0.##") + " Tk with " + Convert.ToString(rows[0]["Company"]);
@@ -398,7 +366,6 @@ namespace CarService
                     int y = top + i * rowH;
                     int barH = Math.Max(10, rowH - 14);
 
-                    // রং: সবচেয়ে কম সবুজ, সবচেয়ে বেশি লাল, বাকিগুলো বেগুনি
                     Color c = neutral;
                     if (different && price == min)
                     {
@@ -409,10 +376,8 @@ namespace CarService
                         c = red;
                     }
 
-                    // company র নাম
                     g.DrawString(company, fName, Brushes.White, new RectangleF(16, y, labelW - 10, rowH), nameFormat);
 
-                    // দামের দাগ
                     int bw = Math.Max(12, (int)(barMaxW * (double)(price / max)));
                     Rectangle br = new Rectangle(barLeft, y + (rowH - barH) / 2, bw, barH);
                     using (SolidBrush bb = new SolidBrush(c))
@@ -421,7 +386,6 @@ namespace CarService
                         g.FillPath(bb, p);
                     }
 
-                    // দাম আর সবচেয়ে সস্তার চেয়ে কত বেশি
                     string priceText = price.ToString("0.##") + " Tk";
                     g.DrawString(priceText, fPrice, Brushes.White,
                         new RectangleF(barLeft + bw + 8, y, 120, rowH), nameFormat);
@@ -433,7 +397,6 @@ namespace CarService
                             new RectangleF(barLeft + bw + 8 + sz.Width, y, 100, rowH), nameFormat);
                     }
 
-                    // সবচেয়ে সস্তার সারিতে সবুজ ব্যাজ
                     if (different && price == min)
                     {
                         Rectangle pill = new Rectangle(w - 16 - 110, y + (rowH - 24) / 2, 110, 24);
@@ -459,7 +422,6 @@ namespace CarService
             int w = size.Width;
             int h = size.Height;
 
-            // allOffers সাজানো আছে service এর নাম, তারপর দাম অনুযায়ী
             List<DealRow> deals = new List<DealRow>();
             foreach (DataRow r in allOffers.Rows)
             {
@@ -556,10 +518,8 @@ namespace CarService
                     int y = top + i * rowH;
                     int barH = Math.Max(10, rowH - 14);
 
-                    // service এর নাম
                     g.DrawString(d.Name, fName, Brushes.White, new RectangleF(16, y, labelW - 10, rowH), nameFormat);
 
-                    // সবুজ দাগ: সবচেয়ে কম দাম
                     int bw = Math.Max(12, (int)(barMaxW * (double)(d.Min / globalMax)));
                     Rectangle br = new Rectangle(barLeft, y + (rowH - barH) / 2, bw, barH);
                     using (SolidBrush bb = new SolidBrush(green))
@@ -568,7 +528,6 @@ namespace CarService
                         g.FillPath(bb, p);
                     }
 
-                    // "450 Tk - Rahim Motors"
                     string priceText = d.Min.ToString("0.##") + " Tk";
                     g.DrawString(priceText, fPrice, Brushes.White,
                         new RectangleF(barLeft + bw + 8, y, 200, rowH), nameFormat);
@@ -576,7 +535,6 @@ namespace CarService
                     g.DrawString("- " + d.BestCompany, fSmall, softBrush,
                         new RectangleF(barLeft + bw + 8 + sz.Width, y, 200, rowH), nameFormat);
 
-                    // ডানে: কত টাকা বাঁচানো যায়
                     if (d.Offers > 1 && d.Max > d.Min)
                     {
                         Rectangle pill = new Rectangle(w - 16 - 160, y + (rowH - 24) / 2, 160, 24);
@@ -618,7 +576,6 @@ namespace CarService
 
                 if (hitMode == 2)
                 {
-                    // service বাছা: আগে সব company, তারপর ওই service
                     if (cmbCompany.SelectedIndex != 0)
                     {
                         cmbCompany.SelectedIndex = 0;
@@ -632,10 +589,9 @@ namespace CarService
                 }
                 else if (hitMode == 1)
                 {
-                    // company বাছা
                     for (int k = 0; k < cmbCompany.Items.Count; k++)
                     {
-                        if (((CompanyItem)cmbCompany.Items[k]).Id == hitCompanyIds[i])
+                        if (cmbCompany.Items[k] is CompanyItem item && item.Id == hitCompanyIds[i])
                         {
                             cmbCompany.SelectedIndex = k;
                             break;
@@ -646,7 +602,6 @@ namespace CarService
             }
         }
 
-        // সারির উপর মাউস গেলে হাতের চিহ্ন
         private void pnlChart_MouseMove(object sender, MouseEventArgs e)
         {
             bool onRow = false;
@@ -663,7 +618,6 @@ namespace CarService
 
         // ---------- মোট টাকা আর বাছাই ----------
 
-        // মোট টাকা আর কোন company তে booking হচ্ছে তা দেখানো
         void ShowTotal()
         {
             decimal total = servicesTotal;
@@ -683,7 +637,6 @@ namespace CarService
             }
         }
 
-        // টিক দেওয়া service গুলো থেকে যোগফল আর company বের করা
         void RefreshChosenInfo()
         {
             decimal sum = 0;
@@ -708,7 +661,6 @@ namespace CarService
             ShowTotal();
         }
 
-        // এই service আগে টিক দেওয়া হয়েছে কিনা
         bool IsChosen(int serviceId)
         {
             foreach (ServiceItem s in chosen)
@@ -721,7 +673,6 @@ namespace CarService
             return false;
         }
 
-        // সব টিক মুছে ফেলা
         void ClearChoice()
         {
             chosen.Clear();
@@ -743,7 +694,6 @@ namespace CarService
 
         // ---------- database থেকে আনা ----------
 
-        // এই customer এর booking গুলো (company আর service এক লাইনে)
         void LoadBookings()
         {
             dgvData.DataSource = DB.GetData(
@@ -759,7 +709,6 @@ namespace CarService
                 new SqlParameter("@c", userId));
         }
 
-        // সব approved company র সব service আর দাম (service এর নাম, তারপর দাম অনুযায়ী সাজানো)
         void LoadOffers()
         {
             allOffers = DB.GetData(
@@ -769,7 +718,6 @@ namespace CarService
                 "ORDER BY s.ServiceName, s.Price");
         }
 
-        // বাছা company র id (All Companies হলে 0)
         int SelectedCompanyId()
         {
             if (cmbCompany.SelectedItem != null)
@@ -779,7 +727,6 @@ namespace CarService
             return 0;
         }
 
-        // Service ঘরের তালিকা ভরা (বাছা company যা দেয় শুধু সেগুলো)
         void LoadServiceNames()
         {
             int companyFilter = SelectedCompanyId();
@@ -790,8 +737,6 @@ namespace CarService
             }
 
             DataRow[] rows = allOffers.Select(filter, "ServiceName");
-
-            // আগে যেটা বাছা ছিল সেটা মনে রাখি
             string keep = Convert.ToString(cmbServiceFilter.SelectedItem);
 
             cmbServiceFilter.SelectedIndexChanged -= cmbServiceFilter_SelectedIndexChanged;
@@ -814,7 +759,6 @@ namespace CarService
             cmbServiceFilter.SelectedIndexChanged += cmbServiceFilter_SelectedIndexChanged;
         }
 
-        // বাঁ পাশের তালিকা: বাছা company আর service অনুযায়ী, সস্তা আগে
         void LoadServices()
         {
             int filterId = SelectedCompanyId();
@@ -851,7 +795,6 @@ namespace CarService
 
                 int index = clbServices.Items.Add(s);
 
-                // আগে টিক দেওয়া থাকলে আবার টিক বসাও
                 if (IsChosen(s.Id))
                 {
                     clbServices.SetItemChecked(index, true);
@@ -863,10 +806,13 @@ namespace CarService
             pnlChart.Invalidate();
         }
 
-        // Form খোলার সময়
         private void CustomerForm_Load(object sender, EventArgs e)
         {
-            // company বাছাইয়ের তালিকা ভরা
+            if (DesignMode)
+            {
+                return;
+            }
+
             DataTable dt = DB.GetData(
                 "SELECT UserId, ISNULL(CompanyName, Name) AS Company FROM Users " +
                 "WHERE Role = 'Admin' AND Status = 'Approved' ORDER BY Company");
@@ -896,23 +842,19 @@ namespace CarService
             LoadBookings();
         }
 
-        // company বদলালে Service ঘর আর তালিকা দুটোই নতুন
         private void cmbCompany_SelectedIndexChanged(object sender, EventArgs e)
         {
             LoadServiceNames();
             LoadServices();
         }
 
-        // service বদলালে শুধু তালিকা আর chart নতুন
         private void cmbServiceFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
             LoadServices();
         }
 
-        // কোনো service এ টিক দিলে বা তুললে
         private void clbServices_ItemCheck(object sender, ItemCheckEventArgs e)
         {
-            // তালিকা ভরার সময় কিছু করার দরকার নেই
             if (loadingList)
             {
                 return;
@@ -922,12 +864,11 @@ namespace CarService
 
             if (e.NewValue == CheckState.Checked)
             {
-                // এক booking এ একটাই company
                 if (chosen.Count > 0 && chosen[0].CompanyId != clicked.CompanyId)
                 {
                     MessageBox.Show("One booking can be with one company only. You have already chosen services of " +
                         chosen[0].CompanyName + ". Press Clear selection to start again.");
-                    e.NewValue = e.CurrentValue;   // টিক বাতিল
+                    e.NewValue = e.CurrentValue;
                     return;
                 }
 
@@ -938,7 +879,6 @@ namespace CarService
             }
             else
             {
-                // টিক তুললে বাছাই থেকেও সরাও
                 for (int i = chosen.Count - 1; i >= 0; i--)
                 {
                     if (chosen[i].Id == clicked.Id)
@@ -956,7 +896,6 @@ namespace CarService
             ShowTotal();
         }
 
-        // Book Service button
         private void btnBook_Click(object sender, EventArgs e)
         {
             if (txtCarNo.Text == "")
@@ -972,20 +911,14 @@ namespace CarService
             }
 
             bool emergency = chkEmergency.Checked;
-            decimal extra = 0;
-            if (emergency)
-            {
-                extra = EmergencyCharge;
-            }
+            decimal extra = emergency ? EmergencyCharge : 0;
 
-            // টিক রিসেট হওয়ার আগে এগুলো রেখে দিই
             int companyId = chosen[0].CompanyId;
             string doneWith = chosen[0].CompanyName;
             string totalText = lblTotal.Text;
 
             try
             {
-                // 1. আগে booking টা বানাও (company সহ), নতুন BookingId ফেরত নাও
                 DataTable dt = DB.GetData(
                     "INSERT INTO Bookings(CustomerId, CompanyId, CarNo, IsEmergency, ExtraCharge) " +
                     "VALUES(@c, @co, @car, @e, @x); " +
@@ -998,7 +931,6 @@ namespace CarService
 
                 int bookingId = (int)dt.Rows[0][0];
 
-                // 2. বাছা প্রতিটা service আলাদা row হিসেবে রাখো
                 foreach (ServiceItem s in chosen)
                 {
                     DB.Run(
@@ -1010,7 +942,6 @@ namespace CarService
 
                 MessageBox.Show("Booking done with " + doneWith + ". " + totalText);
 
-                // 3. ফর্ম পরিষ্কার করো আর booking এর ট্যাবে যাও
                 txtCarNo.Clear();
                 chkEmergency.Checked = false;
                 ClearChoice();
@@ -1025,23 +956,12 @@ namespace CarService
             }
         }
 
-        // Logout button
         private void btnLogout_Click(object sender, EventArgs e)
         {
             this.Close();
         }
-
-        // Design থেকে ভুলে জুড়ে যাওয়া event (কিছু করে না)
-        private void CustomerForm_Load_1(object sender, EventArgs e)
-        {
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-        }
     }
 
-    // list এর প্রতিটা service এর তথ্য রাখার ছোট class
     class ServiceItem
     {
         public int Id;
@@ -1056,7 +976,6 @@ namespace CarService
         }
     }
 
-    // company বাছাইয়ের তালিকার প্রতিটা সারি
     class CompanyItem
     {
         public int Id;
@@ -1068,7 +987,6 @@ namespace CarService
         }
     }
 
-    // chart এর "সব service" দৃশ্যে প্রতিটা service এর সারাংশ
     class DealRow
     {
         public string Name = "";
@@ -1078,8 +996,7 @@ namespace CarService
         public string BestCompany = "";
     }
 
-    // ঝিলমিল ছাড়া আঁকার জন্য সাধারণ Panel
-    class BufferedPanel : Panel
+    public class BufferedPanel : Panel
     {
         public BufferedPanel()
         {

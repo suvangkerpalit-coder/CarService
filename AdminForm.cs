@@ -9,16 +9,12 @@ namespace CarService
         int companyId;               // এই company র id (login করা Admin এর UserId)
         string companyName = "";     // company র নাম
 
-        Rectangle card;              // মাঝের কাচের কার্ড
-        Label lblBookings;           // বিভাগের নাম গুলো
-        Label lblServices;
-        Label lblCapService;
-        Label lblCapPrice;
-        Label lblCapStatus;
-        DataGridView dgvServices = new DataGridView();      // service এর table (code দিয়ে বানানো)
-        Button btnUpdatePrice = new Button();               // Set Price বাটন (code দিয়ে বানানো)
-        Button btnDeleteService = new Button();             // Delete বাটন (code দিয়ে বানানো)
-        Button btnReport = new Button();                    // Report and Chart বাটন (code দিয়ে বানানো)
+        Rectangle card = new Rectangle(20, 15, 1060, 670);   // মাঝের কাচের কার্ড (default size)
+
+        // Visual Studio Designer-এ ফর্ম খোলার জন্য parameterless constructor
+        public AdminForm() : this(0)
+        {
+        }
 
         public AdminForm(int id)
         {
@@ -27,27 +23,14 @@ namespace CarService
             SetupOnce();
             DoLayout();
 
-            // event গুলো জুড়ে দেওয়া
-            this.Paint -= AdminForm_Paint;
-            this.Paint += AdminForm_Paint;
-            this.Resize -= AdminForm_Resize;
-            this.Resize += AdminForm_Resize;
-            this.Load -= AdminForm_Load;
-            this.Load += AdminForm_Load;
-            btnUpdate.Click -= btnUpdate_Click;
-            btnUpdate.Click += btnUpdate_Click;
-            btnAddService.Click -= btnAddService_Click;
-            btnAddService.Click += btnAddService_Click;
+            // Design-এর কম্পোনেন্টগুলোর event Designer.cs-এ জুড়ে আছে।
+            // এখানে শুধু code দিয়ে বানানো control গুলোর event জুড়ে দেওয়া হলো।
             btnUpdatePrice.Click -= btnUpdatePrice_Click;
             btnUpdatePrice.Click += btnUpdatePrice_Click;
             btnDeleteService.Click -= btnDeleteService_Click;
             btnDeleteService.Click += btnDeleteService_Click;
             btnReport.Click -= btnReport_Click;
             btnReport.Click += btnReport_Click;
-            btnLogout.Click -= btnLogout_Click;
-            btnLogout.Click += btnLogout_Click;
-            dgvData.CellFormatting -= dgvData_CellFormatting;
-            dgvData.CellFormatting += dgvData_CellFormatting;
             dgvServices.CellClick -= dgvServices_CellClick;
             dgvServices.CellClick += dgvServices_CellClick;
         }
@@ -63,31 +46,6 @@ namespace CarService
             this.MinimumSize = new Size(1000, 680);
             this.ClientSize = new Size(1100, 700);
             this.DoubleBuffered = true;
-
-            // পুরনো Label গুলো লুকাও
-            foreach (Control c in this.Controls)
-            {
-                if (c is Label)
-                {
-                    c.Visible = false;
-                }
-            }
-
-            lblBookings = Theme.MakeLabel("My Bookings (Emergency in red)", 14, true, 0, 0);
-            lblServices = Theme.MakeLabel("My Services and Prices", 14, true, 0, 0);
-            lblCapService = Theme.MakeLabel("Service Name", 11, true, 0, 0);
-            lblCapPrice = Theme.MakeLabel("Price (Tk)", 11, true, 0, 0);
-            lblCapStatus = Theme.MakeLabel("Status", 12, true, 0, 0);
-
-            this.Controls.Add(lblBookings);
-            this.Controls.Add(lblServices);
-            this.Controls.Add(lblCapService);
-            this.Controls.Add(lblCapPrice);
-            this.Controls.Add(lblCapStatus);
-            this.Controls.Add(dgvServices);
-            this.Controls.Add(btnUpdatePrice);
-            this.Controls.Add(btnDeleteService);
-            this.Controls.Add(btnReport);
 
             // Status এর তালিকা
             cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -246,6 +204,11 @@ namespace CarService
         // Form খোলার সময়
         private void AdminForm_Load(object sender, EventArgs e)
         {
+            if (DesignMode)
+            {
+                return;
+            }
+
             // company র নাম আনা (না থাকলে Admin এর নাম)
             DataTable dt = DB.GetData(
                 "SELECT Name, CompanyName FROM Users WHERE UserId = @id",
@@ -408,9 +371,20 @@ namespace CarService
             this.Close();
         }
 
-        // Design থেকে ভুলে জুড়ে যাওয়া label এর click (কিছু করে না)
-        private void label2_Click(object sender, EventArgs e)
+        private void txtService_Click(object? sender, EventArgs e) => txtService.SelectAll();
+        private void txtPrice_Click(object? sender, EventArgs e) => txtPrice.SelectAll();
+
+        private void cmbStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (dgvData.CurrentRow != null)
+            {
+                btnUpdate.Focus();
+            }
+        }
+
+        private void btnReport_Click_1(object sender, EventArgs e)
+        {
+
         }
     }
 }
