@@ -58,6 +58,10 @@ namespace CarService
 
             Theme.StyleWhiteButton(btnRefresh, "Refresh", card.Right - 40 - 110 - 10 - 110, card.Top + 20, 110, 40);
             Theme.StyleOutlineButton(btnClose, "Close", card.Right - 40 - 110, card.Top + 20, 110, 40, h);
+
+            backdrop.CardBounds = card;
+            backdrop.TitleBounds = new Rectangle(card.Left + 40, card.Top + 12, card.Width - 40 - 290, 56);
+            backdrop.Invalidate();
         }
 
         private void OverviewForm_Resize(object sender, EventArgs e)
@@ -120,6 +124,17 @@ namespace CarService
                 "GROUP BY s.ServiceName " +
                 "ORDER BY COUNT(*) DESC, SUM(i.Price) DESC");
 
+            backdrop.Companies = companies;
+            backdrop.PendingRequests = pendingRequests;
+            backdrop.Customers = customers;
+            backdrop.TotalBookings = totalBookings;
+            backdrop.Completed = completed;
+            backdrop.Emergency = emergency;
+            backdrop.TotalIncome = totalIncome;
+            backdrop.CompletedIncome = completedIncome;
+            backdrop.ByCompany = byCompany;
+            backdrop.ByService = byService;
+            backdrop.Invalidate();
             this.Invalidate();
         }
 

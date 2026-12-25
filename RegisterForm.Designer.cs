@@ -41,6 +41,8 @@
             txtCompany = new TextBox();
             btnSave = new Button();
             btnBack = new Button();
+            backdrop = new BackdropPanel();
+            backdrop.SuspendLayout();
             SuspendLayout();
             // 
             // lblNote
@@ -219,37 +221,59 @@
             btnBack.Text = "Back to Login";
             btnBack.UseVisualStyleBackColor = false;
             // 
+            // backdrop
+            // 
+            backdrop.BackColor = Color.FromArgb(52, 32, 120);
+            backdrop.BottomColor = Color.FromArgb(150, 105, 190);
+            backdrop.CardBounds = new Rectangle(50, 70, 460, 580);
+            backdrop.Controls.Add(btnBack);
+            backdrop.Controls.Add(btnSave);
+            backdrop.Controls.Add(txtCompany);
+            backdrop.Controls.Add(lblCapCompany);
+            backdrop.Controls.Add(cmbType);
+            backdrop.Controls.Add(lblCapType);
+            backdrop.Controls.Add(txtPass);
+            backdrop.Controls.Add(lblCapPass);
+            backdrop.Controls.Add(txtUser);
+            backdrop.Controls.Add(lblCapUser);
+            backdrop.Controls.Add(txtName);
+            backdrop.Controls.Add(lblCapName);
+            backdrop.Controls.Add(lblNote);
+            backdrop.Dock = DockStyle.Fill;
+            backdrop.DrawCard = true;
+            backdrop.Location = new Point(0, 0);
+            backdrop.Name = "backdrop";
+            backdrop.Size = new Size(560, 720);
+            backdrop.TabIndex = 0;
+            backdrop.Title = "Create Account";
+            backdrop.TitleBounds = new Rectangle(50, 90, 460, 56);
+            backdrop.TitleSize = 24F;
+            backdrop.TitleCentered = true;
+            backdrop.TopColor = Color.FromArgb(52, 32, 120);
+            // 
             // RegisterForm
             // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(52, 32, 120);
             ClientSize = new Size(560, 720);
-            Controls.Add(btnBack);
-            Controls.Add(btnSave);
-            Controls.Add(txtCompany);
-            Controls.Add(lblCapCompany);
-            Controls.Add(cmbType);
-            Controls.Add(lblCapType);
-            Controls.Add(txtPass);
-            Controls.Add(lblCapPass);
-            Controls.Add(txtUser);
-            Controls.Add(lblCapUser);
-            Controls.Add(txtName);
-            Controls.Add(lblCapName);
-            Controls.Add(lblNote);
+            Controls.Add(backdrop);
             DoubleBuffered = true;
+            FormBorderStyle = FormBorderStyle.Sizable;
+            MaximizeBox = true;
             MinimumSize = new Size(540, 720);
             Name = "RegisterForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Register";
-            Paint += RegisterForm_Paint;
             Resize += RegisterForm_Resize;
+            backdrop.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
+        private BackdropPanel backdrop;
         private Label lblNote;
         private Label lblCapName;
         private TextBox txtName;

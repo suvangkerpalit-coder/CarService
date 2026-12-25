@@ -48,7 +48,9 @@
             btnTabBookings = new Button();
             pnlChart = new BufferedPanel();
             dgvData = new DataGridView();
+            backdrop = new BackdropPanel();
             ((System.ComponentModel.ISupportInitialize)dgvData).BeginInit();
+            backdrop.SuspendLayout();
             SuspendLayout();
             // 
             // lblCapServices
@@ -316,30 +318,48 @@
             dgvData.Visible = false;
             dgvData.CellClick += dgvData_CellClick;
             // 
+            // backdrop
+            // 
+            backdrop.BackColor = Color.FromArgb(52, 32, 120);
+            backdrop.BottomColor = Color.FromArgb(150, 105, 190);
+            backdrop.CardBounds = new Rectangle(20, 15, 1060, 750);
+            backdrop.Controls.Add(dgvData);
+            backdrop.Controls.Add(pnlChart);
+            backdrop.Controls.Add(btnTabBookings);
+            backdrop.Controls.Add(btnTabChart);
+            backdrop.Controls.Add(btnLogout);
+            backdrop.Controls.Add(btnBook);
+            backdrop.Controls.Add(lnkClear);
+            backdrop.Controls.Add(lblTotal);
+            backdrop.Controls.Add(lblWith);
+            backdrop.Controls.Add(chkEmergency);
+            backdrop.Controls.Add(txtCarNo);
+            backdrop.Controls.Add(lblCapCar);
+            backdrop.Controls.Add(cmbServiceFilter);
+            backdrop.Controls.Add(lblCapService);
+            backdrop.Controls.Add(cmbCompany);
+            backdrop.Controls.Add(lblCapCompany);
+            backdrop.Controls.Add(clbServices);
+            backdrop.Controls.Add(lblCapServices);
+            backdrop.Dock = DockStyle.Fill;
+            backdrop.DrawCard = true;
+            backdrop.Location = new Point(0, 0);
+            backdrop.Name = "backdrop";
+            backdrop.Size = new Size(1100, 780);
+            backdrop.TabIndex = 0;
+            backdrop.Title = "Customer Dashboard";
+            backdrop.TitleBounds = new Rectangle(20, 27, 1060, 56);
+            backdrop.TitleSize = 24F;
+            backdrop.TitleCentered = true;
+            backdrop.TopColor = Color.FromArgb(52, 32, 120);
+            // 
             // CustomerForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(52, 32, 120);
             ClientSize = new Size(1100, 780);
-            Controls.Add(dgvData);
-            Controls.Add(pnlChart);
-            Controls.Add(btnTabBookings);
-            Controls.Add(btnTabChart);
-            Controls.Add(btnLogout);
-            Controls.Add(btnBook);
-            Controls.Add(lnkClear);
-            Controls.Add(lblTotal);
-            Controls.Add(lblWith);
-            Controls.Add(chkEmergency);
-            Controls.Add(txtCarNo);
-            Controls.Add(lblCapCar);
-            Controls.Add(cmbServiceFilter);
-            Controls.Add(lblCapService);
-            Controls.Add(cmbCompany);
-            Controls.Add(lblCapCompany);
-            Controls.Add(clbServices);
-            Controls.Add(lblCapServices);
+            Controls.Add(backdrop);
             DoubleBuffered = true;
             FormBorderStyle = FormBorderStyle.Sizable;
             MaximizeBox = true;
@@ -348,15 +368,16 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Customer Dashboard";
             Load += CustomerForm_Load;
-            Paint += CustomerForm_Paint;
             Resize += CustomerForm_Resize;
             ((System.ComponentModel.ISupportInitialize)dgvData).EndInit();
+            backdrop.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
+        private BackdropPanel backdrop;
         private Label lblCapServices;
         private CheckedListBox clbServices;
         private Label lblCapCompany;

@@ -131,6 +131,9 @@ namespace CarService
             }
 
             card = new Rectangle(20, 15, w - 40, h - 30);
+            backdrop.CardBounds = card;
+            backdrop.TitleBounds = new Rectangle(card.Left, card.Top + 12, card.Width, 56);
+            backdrop.Invalidate();
             int left = card.Left + 40;
             int inner = card.Width - 80;
 

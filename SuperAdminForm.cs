@@ -76,6 +76,10 @@ namespace CarService
 
             int gridTop = ry + 58;
             dgvData.SetBounds(left, gridTop, inner, card.Bottom - 30 - gridTop);
+
+            backdrop.CardBounds = card;
+            backdrop.TitleBounds = new Rectangle(card.Left + 40, card.Top + 12, card.Width - 40 - 280, 56);
+            backdrop.Invalidate();
         }
 
         private void SuperAdminForm_Resize(object sender, EventArgs e)

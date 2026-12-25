@@ -89,6 +89,9 @@ namespace CarService
             // Company বাছলে কার্ড লম্বা হয়
             int cardH = CompanyMode ? 660 : 580;
             card = new Rectangle((w - 460) / 2, (h - cardH) / 2, 460, cardH);
+            backdrop.CardBounds = card;
+            backdrop.TitleBounds = new Rectangle(card.Left, card.Top + 20, card.Width, 56);
+            backdrop.Invalidate();
             int x = card.Left + 50;
             int boxW = card.Width - 100;
             int top = card.Top;

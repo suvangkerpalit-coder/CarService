@@ -48,8 +48,10 @@
             dgvServices = new DataGridView();
             btnReport = new Button();
             btnLogout = new Button();
+            backdrop = new BackdropPanel();
             ((System.ComponentModel.ISupportInitialize)dgvData).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvServices).BeginInit();
+            backdrop.SuspendLayout();
             SuspendLayout();
             // 
             // lblBookings
@@ -323,43 +325,64 @@
             btnLogout.UseVisualStyleBackColor = false;
             btnLogout.Click += btnLogout_Click;
             // 
+            // backdrop
+            // 
+            backdrop.BackColor = Color.FromArgb(52, 32, 120);
+            backdrop.BottomColor = Color.FromArgb(150, 105, 190);
+            backdrop.CardBounds = new Rectangle(20, 15, 1060, 670);
+            backdrop.Controls.Add(btnLogout);
+            backdrop.Controls.Add(btnReport);
+            backdrop.Controls.Add(dgvServices);
+            backdrop.Controls.Add(btnDeleteService);
+            backdrop.Controls.Add(btnUpdatePrice);
+            backdrop.Controls.Add(btnAddService);
+            backdrop.Controls.Add(txtPrice);
+            backdrop.Controls.Add(txtService);
+            backdrop.Controls.Add(lblCapPrice);
+            backdrop.Controls.Add(lblCapService);
+            backdrop.Controls.Add(lblServices);
+            backdrop.Controls.Add(btnUpdate);
+            backdrop.Controls.Add(cmbStatus);
+            backdrop.Controls.Add(lblCapStatus);
+            backdrop.Controls.Add(dgvData);
+            backdrop.Controls.Add(lblBookings);
+            backdrop.Dock = DockStyle.Fill;
+            backdrop.DrawCard = true;
+            backdrop.Location = new Point(0, 0);
+            backdrop.Name = "backdrop";
+            backdrop.Size = new Size(1100, 700);
+            backdrop.TabIndex = 0;
+            backdrop.Title = "Admin Panel";
+            backdrop.TitleBounds = new Rectangle(60, 27, 660, 56);
+            backdrop.TitleSize = 22F;
+            backdrop.TopColor = Color.FromArgb(52, 32, 120);
+            // 
             // AdminForm
             // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(52, 32, 120);
             ClientSize = new Size(1100, 700);
-            Controls.Add(btnLogout);
-            Controls.Add(btnReport);
-            Controls.Add(dgvServices);
-            Controls.Add(btnDeleteService);
-            Controls.Add(btnUpdatePrice);
-            Controls.Add(btnAddService);
-            Controls.Add(txtPrice);
-            Controls.Add(txtService);
-            Controls.Add(lblCapPrice);
-            Controls.Add(lblCapService);
-            Controls.Add(lblServices);
-            Controls.Add(btnUpdate);
-            Controls.Add(cmbStatus);
-            Controls.Add(lblCapStatus);
-            Controls.Add(dgvData);
-            Controls.Add(lblBookings);
+            Controls.Add(backdrop);
             DoubleBuffered = true;
+            FormBorderStyle = FormBorderStyle.Sizable;
+            MaximizeBox = true;
             MinimumSize = new Size(1000, 680);
             Name = "AdminForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Admin Panel";
             Load += AdminForm_Load;
-            Paint += AdminForm_Paint;
             Resize += AdminForm_Resize;
             ((System.ComponentModel.ISupportInitialize)dgvData).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvServices).EndInit();
+            backdrop.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
+        private BackdropPanel backdrop;
         private Label lblBookings;
         private DataGridView dgvData;
         private Label lblCapStatus;

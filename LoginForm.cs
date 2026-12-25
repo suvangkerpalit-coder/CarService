@@ -97,6 +97,8 @@ namespace CarService
             this.DoubleBuffered = true;
 
             card = new Rectangle(280, 25, 340, 490);
+            backdrop.CardBounds = card;
+            backdrop.Invalidate();
             int left = card.Left + 30;
             int width = card.Width - 60;
             Font font = new Font("Segoe UI", 12);

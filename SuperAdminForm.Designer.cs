@@ -41,8 +41,10 @@
             btnDelete = new Button();
             btnLogout = new Button();
             dgvData = new DataGridView();
+            backdrop = new BackdropPanel();
             ((System.ComponentModel.ISupportInitialize)dgvRequests).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvData).BeginInit();
+            backdrop.SuspendLayout();
             SuspendLayout();
             // 
             // btnOverview
@@ -215,21 +217,38 @@
             dgvData.TabIndex = 8;
             dgvData.CellFormatting += Grid_CellFormatting;
             // 
+            // backdrop
+            // 
+            backdrop.BackColor = Color.FromArgb(52, 32, 120);
+            backdrop.BottomColor = Color.FromArgb(150, 105, 190);
+            backdrop.CardBounds = new Rectangle(20, 15, 960, 650);
+            backdrop.Controls.Add(dgvData);
+            backdrop.Controls.Add(btnLogout);
+            backdrop.Controls.Add(btnDelete);
+            backdrop.Controls.Add(lblUsers);
+            backdrop.Controls.Add(btnReject);
+            backdrop.Controls.Add(btnAccept);
+            backdrop.Controls.Add(dgvRequests);
+            backdrop.Controls.Add(lblReq);
+            backdrop.Controls.Add(btnOverview);
+            backdrop.Dock = DockStyle.Fill;
+            backdrop.DrawCard = true;
+            backdrop.Location = new Point(0, 0);
+            backdrop.Name = "backdrop";
+            backdrop.Size = new Size(1000, 680);
+            backdrop.TabIndex = 0;
+            backdrop.Title = "SuperAdmin Dashboard";
+            backdrop.TitleBounds = new Rectangle(60, 27, 640, 56);
+            backdrop.TitleSize = 24F;
+            backdrop.TopColor = Color.FromArgb(52, 32, 120);
+            // 
             // SuperAdminForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(52, 32, 120);
             ClientSize = new Size(1000, 680);
-            Controls.Add(dgvData);
-            Controls.Add(btnLogout);
-            Controls.Add(btnDelete);
-            Controls.Add(lblUsers);
-            Controls.Add(btnReject);
-            Controls.Add(btnAccept);
-            Controls.Add(dgvRequests);
-            Controls.Add(lblReq);
-            Controls.Add(btnOverview);
+            Controls.Add(backdrop);
             DoubleBuffered = true;
             FormBorderStyle = FormBorderStyle.Sizable;
             MaximizeBox = true;
@@ -238,16 +257,17 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "SuperAdmin Dashboard";
             Load += SuperAdminForm_Load;
-            Paint += SuperAdminForm_Paint;
             Resize += SuperAdminForm_Resize;
             ((System.ComponentModel.ISupportInitialize)dgvRequests).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvData).EndInit();
+            backdrop.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
+        private BackdropPanel backdrop;
         private Button btnOverview;
         private Label lblReq;
         private DataGridView dgvRequests;

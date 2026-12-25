@@ -114,6 +114,10 @@ namespace CarService
             Theme.StyleOutlineButton(btnDeleteService, "Delete", rx + 2 * (bw + 10), by, bw, 40, h);
 
             dgvServices.SetBounds(rx, card.Top + 246, rightW, card.Bottom - 30 - (card.Top + 246));
+
+            backdrop.CardBounds = card;
+            backdrop.TitleBounds = new Rectangle(card.Left + 40, card.Top + 12, card.Width - 40 - 360, 56);
+            backdrop.Invalidate();
         }
 
         private void AdminForm_Resize(object sender, EventArgs e)
@@ -228,6 +232,8 @@ namespace CarService
             }
 
             this.Text = companyName + " - Admin Panel";
+            backdrop.Title = (companyName == "") ? "Admin Panel" : companyName + " - Admin Panel";
+            backdrop.Invalidate();
             LoadBookings();
             LoadServices();
             this.Invalidate();

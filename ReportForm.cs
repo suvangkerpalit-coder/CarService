@@ -67,6 +67,10 @@ namespace CarService
 
             Theme.StyleWhiteButton(btnRefresh, "Refresh", card.Right - 40 - 110 - 10 - 110, card.Top + 20, 110, 40);
             Theme.StyleOutlineButton(btnClose, "Close", card.Right - 40 - 110, card.Top + 20, 110, 40, h);
+
+            backdrop.CardBounds = card;
+            backdrop.TitleBounds = new Rectangle(card.Left + 40, card.Top + 12, card.Width - 40 - 290, 56);
+            backdrop.Invalidate();
         }
 
         private void ReportForm_Resize(object sender, EventArgs e)
@@ -136,7 +140,18 @@ namespace CarService
                 "ORDER BY COUNT(*) DESC, SUM(i.Price) DESC",
                 new SqlParameter("@c", companyId));
 
+            backdrop.Total = total;
+            backdrop.Pending = pending;
+            backdrop.InProgress = inProgress;
+            backdrop.Completed = completed;
+            backdrop.Emergency = emergency;
+            backdrop.TotalIncome = totalIncome;
+            backdrop.CompletedIncome = completedIncome;
+            backdrop.Demand = demand;
+
             this.Text = companyName + " - Report";
+            backdrop.Title = (companyName == "") ? "Report" : companyName + " - Report";
+            backdrop.Invalidate();
             this.Invalidate();
         }
 
@@ -357,6 +372,16 @@ namespace CarService
                     g.DrawLine(line, left, y + rowH - 1, left + inner, y + rowH - 1);
                 }
             }
+        }
+
+        private void backdrop_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnRefresh_Click_1(object sender, EventArgs e)
+        {
+
         }
     }
 }

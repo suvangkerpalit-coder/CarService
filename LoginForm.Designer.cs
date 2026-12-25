@@ -37,6 +37,8 @@
             btnLogin = new Button();
             lblNoAccount = new Label();
             btnRegister = new Button();
+            backdrop = new LoginBackdrop();
+            backdrop.SuspendLayout();
             SuspendLayout();
             // 
             // lblTitle
@@ -173,34 +175,52 @@
             btnRegister.UseVisualStyleBackColor = false;
             btnRegister.Click += btnRegister_Click;
             // 
+            // backdrop
+            // 
+            backdrop.BackColor = Color.FromArgb(52, 32, 120);
+            backdrop.BottomColor = Color.FromArgb(150, 105, 190);
+            backdrop.CardBounds = new Rectangle(280, 25, 340, 490);
+            backdrop.Controls.Add(btnRegister);
+            backdrop.Controls.Add(lblNoAccount);
+            backdrop.Controls.Add(btnLogin);
+            backdrop.Controls.Add(lnkForgot);
+            backdrop.Controls.Add(chkRemember);
+            backdrop.Controls.Add(btnShow);
+            backdrop.Controls.Add(txtPass);
+            backdrop.Controls.Add(txtUser);
+            backdrop.Controls.Add(lblTitle);
+            backdrop.Dock = DockStyle.Fill;
+            backdrop.DrawCard = true;
+            backdrop.Location = new Point(0, 0);
+            backdrop.Name = "backdrop";
+            backdrop.Size = new Size(900, 540);
+            backdrop.TabIndex = 0;
+            backdrop.Title = "";
+            backdrop.TitleBounds = new Rectangle(280, 50, 340, 60);
+            backdrop.TitleSize = 26F;
+            backdrop.TopColor = Color.FromArgb(52, 32, 120);
+            // 
             // LoginForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(52, 32, 120);
             ClientSize = new Size(900, 540);
-            Controls.Add(btnRegister);
-            Controls.Add(lblNoAccount);
-            Controls.Add(btnLogin);
-            Controls.Add(lnkForgot);
-            Controls.Add(chkRemember);
-            Controls.Add(btnShow);
-            Controls.Add(txtPass);
-            Controls.Add(txtUser);
-            Controls.Add(lblTitle);
+            Controls.Add(backdrop);
             DoubleBuffered = true;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             Name = "LoginForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Login";
-            Paint += LoginForm_Paint;
+            backdrop.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
+        private LoginBackdrop backdrop;
         private Label lblTitle;
         private TextBox txtUser;
         private TextBox txtPass;

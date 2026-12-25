@@ -13,7 +13,7 @@
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
+            if (disposing && components != null)
             {
                 components.Dispose();
             }
@@ -28,8 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
+            backdrop = new OverviewBackdrop();
             btnRefresh = new Button();
             btnClose = new Button();
+            backdrop.SuspendLayout();
             SuspendLayout();
             // 
             // btnRefresh
@@ -65,14 +67,31 @@
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = false;
             // 
+            // backdrop
+            // 
+            backdrop.BackColor = Color.FromArgb(52, 32, 120);
+            backdrop.BottomColor = Color.FromArgb(150, 105, 190);
+            backdrop.CardBounds = new Rectangle(20, 15, 1060, 710);
+            backdrop.Controls.Add(btnClose);
+            backdrop.Controls.Add(btnRefresh);
+            backdrop.Dock = DockStyle.Fill;
+            backdrop.DrawCard = true;
+            backdrop.Location = new Point(0, 0);
+            backdrop.Name = "backdrop";
+            backdrop.Size = new Size(1100, 740);
+            backdrop.TabIndex = 0;
+            backdrop.Title = "System Overview";
+            backdrop.TitleBounds = new Rectangle(60, 27, 730, 56);
+            backdrop.TitleSize = 22F;
+            backdrop.TopColor = Color.FromArgb(52, 32, 120);
+            // 
             // OverviewForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(52, 32, 120);
             ClientSize = new Size(1100, 740);
-            Controls.Add(btnClose);
-            Controls.Add(btnRefresh);
+            Controls.Add(backdrop);
             DoubleBuffered = true;
             FormBorderStyle = FormBorderStyle.Sizable;
             MaximizeBox = true;
@@ -81,13 +100,14 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "System Overview";
             Load += OverviewForm_Load;
-            Paint += OverviewForm_Paint;
             Resize += OverviewForm_Resize;
+            backdrop.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
 
+        private OverviewBackdrop backdrop;
         private Button btnRefresh;
         private Button btnClose;
     }
