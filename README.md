@@ -41,19 +41,6 @@ The login page also has a Show/Hide password button and a Remember Me box. The d
 - Visual Studio, Git and GitHub
 
 
-## Screenshots
-
-### Login & Register
-
-| Login | Register |
-|---|---|
-| ![Login](screenshots/login.png) | ![Register](screenshots/register.png) |
-
-### Dashboard
-
-| Customer | Admin | Super Admin |
-|---|---|---|
-| ![Customer](screenshots/customer.png) | ![Admin](screenshots/admin.png) | ![Super Admin](screenshots/superadmin.png) |
 
 
 ## How to run it
