@@ -64,6 +64,7 @@
             lblCapServices.Size = new Size(247, 28);
             lblCapServices.TabIndex = 0;
             lblCapServices.Text = "Services (cheapest company first)";
+            lblCapServices.Click += lblCapServices_Click;
             // 
             // clbServices
             // 
@@ -91,6 +92,7 @@
             lblCapCompany.Size = new Size(92, 28);
             lblCapCompany.TabIndex = 2;
             lblCapCompany.Text = "Company";
+            lblCapCompany.Click += lblCapCompany_Click;
             // 
             // cmbCompany
             // 
@@ -116,6 +118,7 @@
             lblCapService.Size = new Size(72, 28);
             lblCapService.TabIndex = 4;
             lblCapService.Text = "Service";
+            lblCapService.Click += lblCapService_Click;
             // 
             // cmbServiceFilter
             // 
@@ -141,6 +144,7 @@
             lblCapCar.Size = new Size(114, 28);
             lblCapCar.TabIndex = 6;
             lblCapCar.Text = "Car Number";
+            lblCapCar.Click += lblCapCar_Click;
             // 
             // txtCarNo
             // 
@@ -180,6 +184,7 @@
             lblWith.Size = new Size(240, 25);
             lblWith.TabIndex = 9;
             lblWith.Text = "Booking with: (tick a service)";
+            lblWith.Click += lblWith_Click;
             // 
             // lblTotal
             // 
@@ -206,6 +211,7 @@
             lnkClear.Size = new Size(102, 20);
             lnkClear.TabIndex = 11;
             lnkClear.Text = "Clear selection";
+            lnkClear.Click += lnkClear_Click;
             // 
             // btnBook
             // 
@@ -257,6 +263,7 @@
             btnTabChart.TabIndex = 14;
             btnTabChart.Text = "Price Comparison";
             btnTabChart.UseVisualStyleBackColor = false;
+            btnTabChart.Click += btnTabChart_Click;
             // 
             // btnTabBookings
             // 
@@ -274,6 +281,7 @@
             btnTabBookings.TabIndex = 15;
             btnTabBookings.Text = "My Bookings";
             btnTabBookings.UseVisualStyleBackColor = false;
+            btnTabBookings.Click += btnTabBookings_Click;
             // 
             // pnlChart
             // 

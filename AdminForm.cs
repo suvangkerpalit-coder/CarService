@@ -22,17 +22,6 @@ namespace CarService
             companyId = id;
             SetupOnce();
             DoLayout();
-
-            // Design-এর কম্পোনেন্টগুলোর event Designer.cs-এ জুড়ে আছে।
-            // এখানে শুধু code দিয়ে বানানো control গুলোর event জুড়ে দেওয়া হলো।
-            btnUpdatePrice.Click -= btnUpdatePrice_Click;
-            btnUpdatePrice.Click += btnUpdatePrice_Click;
-            btnDeleteService.Click -= btnDeleteService_Click;
-            btnDeleteService.Click += btnDeleteService_Click;
-            btnReport.Click -= btnReport_Click;
-            btnReport.Click += btnReport_Click;
-            dgvServices.CellClick -= dgvServices_CellClick;
-            dgvServices.CellClick += dgvServices_CellClick;
         }
 
         // যেসব সেটিং একবারই দিতে হয়
@@ -388,7 +377,12 @@ namespace CarService
             }
         }
 
-        private void btnReport_Click_1(object sender, EventArgs e)
+        private void dgvData_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void backdrop_Paint(object sender, PaintEventArgs e)
         {
 
         }

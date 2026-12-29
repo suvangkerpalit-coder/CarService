@@ -19,26 +19,6 @@ namespace CarService
             InitializeComponent();
             SetupOnce();
             DoLayout();
-
-            // Design-এর কম্পোনেন্টগুলোর event Designer.cs-এ জুড়ে আছে।
-            // এখানে শুধু code দিয়ে বানানো control গুলোর event জুড়ে দেওয়া হলো।
-            btnBack.Click -= btnBack_Click;
-            btnBack.Click += btnBack_Click;
-            cmbType.SelectedIndexChanged -= cmbType_SelectedIndexChanged;
-            cmbType.SelectedIndexChanged += cmbType_SelectedIndexChanged;
-
-            txtCompany.Click -= txtCompany_Click;
-            txtCompany.Click += txtCompany_Click;
-            lblCapName.Click -= lblCapName_Click;
-            lblCapName.Click += lblCapName_Click;
-            lblCapUser.Click -= lblCapUser_Click;
-            lblCapUser.Click += lblCapUser_Click;
-            lblCapPass.Click -= lblCapPass_Click;
-            lblCapPass.Click += lblCapPass_Click;
-            lblCapType.Click -= lblCapType_Click;
-            lblCapType.Click += lblCapType_Click;
-            lblCapCompany.Click -= lblCapCompany_Click;
-            lblCapCompany.Click += lblCapCompany_Click;
         }
 
         // যেসব সেটিং একবারই দিতে হয়
@@ -247,26 +227,6 @@ namespace CarService
         private void btnBack_Click(object sender, EventArgs e)
         {
             this.Close();
-        }
-
-        private void txtPass_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblCapName_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblCapPass_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void cmbType_SelectedIndexChanged_1(object sender, EventArgs e)
-        {
-
         }
     }
 }

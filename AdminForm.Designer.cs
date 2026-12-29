@@ -28,10 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
             lblBookings = new Label();
             dgvData = new DataGridView();
             lblCapStatus = new Label();
@@ -74,20 +74,20 @@
             dgvData.BorderStyle = BorderStyle.None;
             dgvData.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvData.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(110, 70, 170);
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            dataGridViewCellStyle1.ForeColor = Color.White;
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(110, 70, 170);
-            dgvData.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(110, 70, 170);
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle5.ForeColor = Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(110, 70, 170);
+            dgvData.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dgvData.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(235, 225, 250);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = Color.FromArgb(40, 20, 80);
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(150, 105, 190);
-            dataGridViewCellStyle2.SelectionForeColor = Color.White;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dgvData.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = Color.FromArgb(235, 225, 250);
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = Color.FromArgb(40, 20, 80);
+            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(150, 105, 190);
+            dataGridViewCellStyle6.SelectionForeColor = Color.White;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dgvData.DefaultCellStyle = dataGridViewCellStyle6;
             dgvData.EnableHeadersVisualStyles = false;
             dgvData.GridColor = Color.FromArgb(200, 180, 230);
             dgvData.Location = new Point(60, 127);
@@ -99,6 +99,7 @@
             dgvData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvData.Size = new Size(551, 432);
             dgvData.TabIndex = 1;
+            dgvData.CellContentClick += dgvData_CellContentClick;
             dgvData.CellFormatting += dgvData_CellFormatting;
             // 
             // lblCapStatus
@@ -238,6 +239,7 @@
             btnUpdatePrice.TabIndex = 11;
             btnUpdatePrice.Text = "Set Price";
             btnUpdatePrice.UseVisualStyleBackColor = false;
+            btnUpdatePrice.Click += btnUpdatePrice_Click;
             // 
             // btnDeleteService
             // 
@@ -255,6 +257,7 @@
             btnDeleteService.TabIndex = 12;
             btnDeleteService.Text = "Delete";
             btnDeleteService.UseVisualStyleBackColor = false;
+            btnDeleteService.Click += btnDeleteService_Click;
             // 
             // dgvServices
             // 
@@ -264,20 +267,20 @@
             dgvServices.BorderStyle = BorderStyle.None;
             dgvServices.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvServices.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle3.BackColor = Color.FromArgb(110, 70, 170);
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            dataGridViewCellStyle3.ForeColor = Color.White;
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(110, 70, 170);
-            dgvServices.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle7.BackColor = Color.FromArgb(110, 70, 170);
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dataGridViewCellStyle7.ForeColor = Color.White;
+            dataGridViewCellStyle7.SelectionBackColor = Color.FromArgb(110, 70, 170);
+            dgvServices.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             dgvServices.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(235, 225, 250);
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle4.ForeColor = Color.FromArgb(40, 20, 80);
-            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(150, 105, 190);
-            dataGridViewCellStyle4.SelectionForeColor = Color.White;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
-            dgvServices.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = Color.FromArgb(235, 225, 250);
+            dataGridViewCellStyle8.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle8.ForeColor = Color.FromArgb(40, 20, 80);
+            dataGridViewCellStyle8.SelectionBackColor = Color.FromArgb(150, 105, 190);
+            dataGridViewCellStyle8.SelectionForeColor = Color.White;
+            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
+            dgvServices.DefaultCellStyle = dataGridViewCellStyle8;
             dgvServices.EnableHeadersVisualStyles = false;
             dgvServices.GridColor = Color.FromArgb(200, 180, 230);
             dgvServices.Location = new Point(641, 261);
@@ -289,6 +292,7 @@
             dgvServices.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvServices.Size = new Size(399, 394);
             dgvServices.TabIndex = 13;
+            dgvServices.CellClick += dgvServices_CellClick;
             // 
             // btnReport
             // 
@@ -305,7 +309,7 @@
             btnReport.TabIndex = 14;
             btnReport.Text = "Report and Chart";
             btnReport.UseVisualStyleBackColor = false;
-            btnReport.Click += btnReport_Click_1;
+            btnReport.Click += btnReport_Click;
             // 
             // btnLogout
             // 
@@ -328,7 +332,6 @@
             // backdrop
             // 
             backdrop.BackColor = Color.FromArgb(52, 32, 120);
-            backdrop.BottomColor = Color.FromArgb(150, 105, 190);
             backdrop.CardBounds = new Rectangle(20, 15, 1060, 670);
             backdrop.Controls.Add(btnLogout);
             backdrop.Controls.Add(btnReport);
@@ -347,26 +350,21 @@
             backdrop.Controls.Add(dgvData);
             backdrop.Controls.Add(lblBookings);
             backdrop.Dock = DockStyle.Fill;
-            backdrop.DrawCard = true;
             backdrop.Location = new Point(0, 0);
             backdrop.Name = "backdrop";
             backdrop.Size = new Size(1100, 700);
             backdrop.TabIndex = 0;
             backdrop.Title = "Admin Panel";
             backdrop.TitleBounds = new Rectangle(60, 27, 660, 56);
-            backdrop.TitleSize = 22F;
-            backdrop.TopColor = Color.FromArgb(52, 32, 120);
+            backdrop.Paint += backdrop_Paint;
             // 
             // AdminForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(52, 32, 120);
             ClientSize = new Size(1100, 700);
             Controls.Add(backdrop);
             DoubleBuffered = true;
-            FormBorderStyle = FormBorderStyle.Sizable;
-            MaximizeBox = true;
             MinimumSize = new Size(1000, 680);
             Name = "AdminForm";
             StartPosition = FormStartPosition.CenterScreen;
@@ -376,8 +374,8 @@
             ((System.ComponentModel.ISupportInitialize)dgvData).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvServices).EndInit();
             backdrop.ResumeLayout(false);
+            backdrop.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion

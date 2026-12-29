@@ -46,7 +46,6 @@
             backdrop.TabIndex = 0;
             backdrop.Title = "Report";
             backdrop.TitleBounds = new Rectangle(60, 27, 730, 56);
-            backdrop.Paint += backdrop_Paint;
             // 
             // btnClose
             // 
@@ -64,6 +63,7 @@
             btnClose.TabIndex = 1;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = false;
+            btnClose.Click += btnClose_Click;
             // 
             // btnRefresh
             // 
@@ -80,7 +80,7 @@
             btnRefresh.TabIndex = 0;
             btnRefresh.Text = "Refresh";
             btnRefresh.UseVisualStyleBackColor = false;
-            btnRefresh.Click += btnRefresh_Click_1;
+            btnRefresh.Click += btnRefresh_Click;
             // 
             // ReportForm
             // 

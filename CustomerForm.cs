@@ -44,32 +44,6 @@ namespace CarService
             userId = id;
             SetupOnce();
             DoLayout();
-
-            // Design-এর কম্পোনেন্টগুলোর event Designer.cs-এ জুড়ে আছে।
-            // এখানে শুধু code দিয়ে বানানো control গুলোর event জুড়ে দেওয়া হলো।
-            lnkClear.Click -= lnkClear_Click;
-            lnkClear.Click += lnkClear_Click;
-            btnTabChart.Click -= btnTabChart_Click;
-            btnTabChart.Click += btnTabChart_Click;
-            btnTabBookings.Click -= btnTabBookings_Click;
-            btnTabBookings.Click += btnTabBookings_Click;
-            pnlChart.Paint -= pnlChart_Paint;
-            pnlChart.Paint += pnlChart_Paint;
-            pnlChart.MouseClick -= pnlChart_MouseClick;
-            pnlChart.MouseClick += pnlChart_MouseClick;
-            pnlChart.MouseMove -= pnlChart_MouseMove;
-            pnlChart.MouseMove += pnlChart_MouseMove;
-
-            lblWith.Click -= lblWith_Click;
-            lblWith.Click += lblWith_Click;
-            lblCapServices.Click -= lblCapServices_Click;
-            lblCapServices.Click += lblCapServices_Click;
-            lblCapCompany.Click -= lblCapCompany_Click;
-            lblCapCompany.Click += lblCapCompany_Click;
-            lblCapService.Click -= lblCapService_Click;
-            lblCapService.Click += lblCapService_Click;
-            lblCapCar.Click -= lblCapCar_Click;
-            lblCapCar.Click += lblCapCar_Click;
         }
 
         // যেসব সেটিং একবারই দিতে হয়

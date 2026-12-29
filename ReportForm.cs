@@ -32,12 +32,6 @@ namespace CarService
             companyId = id;
             SetupOnce();
             DoLayout();
-
-            // Form event Designer.cs-এ জুড়ে আছে; code দিয়ে বানানো বাটন এখানে জুড়ে দেওয়া হলো
-            btnRefresh.Click -= btnRefresh_Click;
-            btnRefresh.Click += btnRefresh_Click;
-            btnClose.Click -= btnClose_Click;
-            btnClose.Click += btnClose_Click;
         }
 
         void SetupOnce()
@@ -372,16 +366,6 @@ namespace CarService
                     g.DrawLine(line, left, y + rowH - 1, left + inner, y + rowH - 1);
                 }
             }
-        }
-
-        private void backdrop_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void btnRefresh_Click_1(object sender, EventArgs e)
-        {
-
         }
     }
 }

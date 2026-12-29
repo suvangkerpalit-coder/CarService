@@ -68,7 +68,7 @@
             lblCapName.Size = new Size(108, 28);
             lblCapName.TabIndex = 1;
             lblCapName.Text = "Full Name";
-            lblCapName.Click += lblCapName_Click_1;
+            lblCapName.Click += lblCapName_Click;
             // 
             // txtName
             // 
@@ -94,6 +94,7 @@
             lblCapUser.Size = new Size(106, 28);
             lblCapUser.TabIndex = 3;
             lblCapUser.Text = "Username";
+            lblCapUser.Click += lblCapUser_Click;
             // 
             // txtUser
             // 
@@ -118,7 +119,7 @@
             lblCapPass.Size = new Size(101, 28);
             lblCapPass.TabIndex = 5;
             lblCapPass.Text = "Password";
-            lblCapPass.Click += lblCapPass_Click_1;
+            lblCapPass.Click += lblCapPass_Click;
             // 
             // txtPass
             // 
@@ -132,7 +133,6 @@
             txtPass.TabIndex = 6;
             txtPass.UseSystemPasswordChar = true;
             txtPass.Click += txtPass_Click;
-            txtPass.TextChanged += txtPass_TextChanged;
             // 
             // lblCapType
             // 
@@ -145,6 +145,7 @@
             lblCapType.Size = new Size(119, 28);
             lblCapType.TabIndex = 7;
             lblCapType.Text = "Register As";
+            lblCapType.Click += lblCapType_Click;
             // 
             // cmbType
             // 
@@ -159,7 +160,7 @@
             cmbType.Name = "cmbType";
             cmbType.Size = new Size(360, 33);
             cmbType.TabIndex = 8;
-            cmbType.SelectedIndexChanged += cmbType_SelectedIndexChanged_1;
+            cmbType.SelectedIndexChanged += cmbType_SelectedIndexChanged;
             // 
             // lblCapCompany
             // 
@@ -173,6 +174,7 @@
             lblCapCompany.TabIndex = 9;
             lblCapCompany.Text = "Company Name";
             lblCapCompany.Visible = false;
+            lblCapCompany.Click += lblCapCompany_Click;
             // 
             // txtCompany
             // 
@@ -220,6 +222,7 @@
             btnBack.TabIndex = 12;
             btnBack.Text = "Back to Login";
             btnBack.UseVisualStyleBackColor = false;
+            btnBack.Click += btnBack_Click;
             // 
             // backdrop
             // 

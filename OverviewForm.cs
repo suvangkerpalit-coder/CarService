@@ -23,12 +23,6 @@ namespace CarService
             InitializeComponent();
             SetupOnce();
             DoLayout();
-
-            // Form event Designer.cs-এ জুড়ে আছে; code দিয়ে বানানো বাটন এখানে জুড়ে দেওয়া হলো
-            btnRefresh.Click -= btnRefresh_Click;
-            btnRefresh.Click += btnRefresh_Click;
-            btnClose.Click -= btnClose_Click;
-            btnClose.Click += btnClose_Click;
         }
 
         void SetupOnce()

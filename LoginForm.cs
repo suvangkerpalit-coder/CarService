@@ -28,15 +28,6 @@ namespace CarService
                 txtUser.Text = File.ReadAllText(rememberFile);
                 chkRemember.Checked = true;
             }
-
-            // Design-এর কম্পোনেন্টগুলোর event Designer.cs-এ জুড়ে আছে।
-            // এখানে শুধু code দিয়ে বানানো control গুলোর event জুড়ে দেওয়া হলো।
-            lnkForgot.Click -= lnkForgot_Click;
-            lnkForgot.Click += lnkForgot_Click;
-            lblNoAccount.Click -= lblNoAccount_Click;
-            lblNoAccount.Click += lblNoAccount_Click;
-            chkRemember.CheckedChanged -= chkRemember_CheckedChanged;
-            chkRemember.CheckedChanged += chkRemember_CheckedChanged;
         }
 
         Color Mix(Color a, Color b, float t)

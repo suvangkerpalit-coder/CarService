@@ -13,17 +13,6 @@ namespace CarService
             InitializeComponent();
             SetupOnce();
             DoLayout();
-
-            // Design-এর কম্পোনেন্টগুলোর event Designer.cs-এ জুড়ে আছে।
-            // এখানে শুধু code দিয়ে বানানো control গুলোর event জুড়ে দেওয়া হলো।
-            btnAccept.Click -= btnAccept_Click;
-            btnAccept.Click += btnAccept_Click;
-            btnReject.Click -= btnReject_Click;
-            btnReject.Click += btnReject_Click;
-            btnOverview.Click -= btnOverview_Click;
-            btnOverview.Click += btnOverview_Click;
-            dgvRequests.CellFormatting -= Grid_CellFormatting;
-            dgvRequests.CellFormatting += Grid_CellFormatting;
         }
 
         // যেসব সেটিং একবারই দিতে হয়

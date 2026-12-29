@@ -62,6 +62,7 @@
             btnOverview.TabIndex = 0;
             btnOverview.Text = "Overview and Charts";
             btnOverview.UseVisualStyleBackColor = false;
+            btnOverview.Click += btnOverview_Click;
             // 
             // lblReq
             // 
@@ -104,6 +105,7 @@
             dgvRequests.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvRequests.Size = new Size(880, 140);
             dgvRequests.TabIndex = 2;
+            dgvRequests.CellFormatting += Grid_CellFormatting;
             // 
             // btnAccept
             // 
@@ -120,6 +122,7 @@
             btnAccept.TabIndex = 3;
             btnAccept.Text = "Accept";
             btnAccept.UseVisualStyleBackColor = false;
+            btnAccept.Click += btnAccept_Click;
             // 
             // btnReject
             // 
@@ -137,6 +140,7 @@
             btnReject.TabIndex = 4;
             btnReject.Text = "Reject";
             btnReject.UseVisualStyleBackColor = false;
+            btnReject.Click += btnReject_Click;
             // 
             // lblUsers
             // 
